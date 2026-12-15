@@ -334,23 +334,24 @@ export function Cinema({ compact = false }: { compact?: boolean }) {
   );
 }
 const phases = [
-  { label: "Pilares", time: 0, still: 2 },
-  { label: "Pórticos", time: 3.1, still: 6 },
-  { label: "Correas", time: 7.1, still: 9 },
-  { label: "Cubierta", time: 9.2, still: 15 },
+  { label: "Taller", time: 0, still: 2.8 },
+  { label: "Equipo", time: 7.92, still: 12.5 },
+  { label: "Fabricación", time: 13.56, still: 19.5 },
+  { label: "Montaje", time: 23.6, still: 27 },
 ];
 export function Hero() {
   const [playing, play] = useState(false),
-    [active, mark] = useState(2);
+    [active, mark] = useState(0);
   const vid = useRef<HTMLVideoElement>(null),
-    progress = useRef<HTMLSpanElement>(null);
+    tracks = useRef<HTMLDivElement>(null),
+    clock = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const v = vid.current!;
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       if (mq.matches) {
         v.pause();
-        v.currentTime = 9;
+        v.currentTime = 2.8;
       } else v.play().catch(() => {});
     };
     sync();
@@ -364,27 +365,35 @@ export function Hero() {
       v.play().catch(() => {});
   }
   return (
-    <div className="hero dark premiere erection">
+    <div className="hero dark premiere erection realWorkshop">
       <div className="buildFilm">
         <video
           ref={vid}
-          poster="/videos/nave9.jpg"
+          poster="/videos/preview/poster.jpg"
           muted
           loop
           playsInline
           preload="metadata"
           onPlaying={() => play(true)}
           onPause={() => play(false)}
-          aria-label="Animación 3D del montaje de una nave industrial"
+          aria-label="El equipo de Talleres Calderón, desde la fabricación en taller hasta el montaje en obra"
           onTimeUpdate={({ currentTarget: v }) => {
-            mark(phases.filter((p) => v.currentTime >= p.time).length - 1);
-            if (progress.current)
-              progress.current.style.transform =
-                "scaleX(" + v.currentTime / 16 + ")";
+            const t = v.currentTime;
+            const index = phases.filter((p) => t >= p.time).length - 1;
+            mark(index);
+            const end = phases[index + 1]?.time ?? v.duration;
+            const start = phases[index].time;
+            tracks.current?.style.setProperty(
+              "--played",
+              String((t - start) / (end - start)),
+            );
+            if (clock.current)
+              clock.current.textContent =
+                "00:" + String(Math.floor(t)).padStart(2, "0");
           }}
         >
-          <source src="/videos/nave.mp4" type="video/mp4" />
-          <source src="/videos/nave.webm" type="video/webm" />
+          <source src="/videos/preview/taller.mp4" type="video/mp4" />
+          <source src="/videos/preview/taller.webm" type="video/webm" />
         </video>
       </div>
       <div className="intro">
@@ -422,7 +431,7 @@ export function Hero() {
         </button>
         <button
           className="fullFilm"
-          aria-label="Ampliar montaje en 3D"
+          aria-label="Ver vídeo a pantalla completa"
           onClick={() => {
             const v = vid.current! as HTMLVideoElement & {
               webkitEnterFullscreen?: () => void;
@@ -441,27 +450,27 @@ export function Hero() {
         >
           <Expand size={18} />
         </button>
-        <span>Montaje en 3D · {phases[active]?.label}</span>
+        <span aria-hidden="true">
+          <span ref={clock}>00:00</span> / 00:31
+        </span>
       </div>
       <div className="director">
-        <div className="buildProgress">
-          <span ref={progress} />
-        </div>
-        <div className="reels">
+        <div className="reels" ref={tracks}>
           {phases.map((p, k) => (
             <button
               key={k}
               aria-pressed={active === k}
+              data-complete={active > k}
               onClick={() =>
                 jump(
                   matchMedia("(prefers-reduced-motion: reduce)").matches
                     ? p.still
-                    : p.time + 0.05,
+                    : p.time + 0.24,
                 )
               }
             >
               <Image
-                src={"/videos/nave" + p.still + ".jpg"}
+                src={"/videos/preview/" + k + ".jpg"}
                 alt=""
                 width={80}
                 height={48}
@@ -475,7 +484,6 @@ export function Hero() {
           ))}
         </div>
         <div className="extra">
-          <Cinema compact />
           <a aria-label="Descubrir la empresa" href="#empresa">
             <ArrowDown />
           </a>

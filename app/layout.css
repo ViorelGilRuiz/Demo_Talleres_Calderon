@@ -1015,3 +1015,147 @@ footer.pad {
     gap: 6px;
   }
 }
+
+.hero.realWorkshop .buildFilm {
+  inset: 130px 0 86px 30%;
+  width: auto;
+  max-height: 42vw;
+  mask-image: linear-gradient(black 70%, transparent);
+}
+.realWorkshop .buildFilm video {
+  object-fit: cover;
+  object-position: 100% 20%;
+}
+.realWorkshop .buildFilm video:fullscreen {
+  object-fit: contain;
+  background: black;
+  object-position: center;
+}
+.hero.erection.realWorkshop:after {
+  background: linear-gradient(
+    90deg,
+    #001931 30%,
+    #001931f5 36%,
+    #00193155 47%,
+    transparent 56%
+  );
+}
+.realWorkshop .cutControls {
+  background: #001832ba;
+  backdrop-filter: blur(14px);
+  border-radius: 40px;
+  padding: 5px 18px 5px 5px;
+  font-variant-numeric: tabular-nums;
+}
+.realWorkshop .cutControls > span {
+  color: #b7cde0;
+}
+.realWorkshop .cutControls span span {
+  color: white;
+}
+.realWorkshop .director {
+  border: 0;
+  gap: 4vw;
+}
+.realWorkshop .director .reels {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.3vw;
+}
+.realWorkshop .reels button {
+  border-top: 2px solid #ffffff38;
+  gap: 1vw;
+}
+.realWorkshop .reels button:before {
+  display: block;
+  top: -2px;
+  height: 2px;
+  transition: none;
+  transform: scaleX(0);
+}
+.realWorkshop .reels button[data-complete="true"]:before {
+  transform: scaleX(1);
+}
+.realWorkshop .reels button[aria-pressed="true"]:before {
+  transform: scaleX(var(--played, 0));
+  transition: transform 0.24s linear;
+  box-shadow: 0 0 10px #5deaff77;
+}
+.realWorkshop .reels img {
+  border-radius: 5px;
+  aspect-ratio: 16/9;
+  height: auto;
+  width: min(8vw, 130px);
+  outline: 1px solid #ffffff30;
+  outline-offset: 2px;
+}
+.realWorkshop .reels button[aria-pressed="true"] img {
+  outline-color: #89e7ff;
+  opacity: 1;
+}
+.realWorkshop .reels button:hover img {
+  transform: translateY(-3px);
+}
+@media (max-width: 1120px) {
+  .hero.realWorkshop .buildFilm {
+    top: 89px;
+  }
+  .realWorkshop .reels img {
+    display: block;
+  }
+  .realWorkshop .reels button {
+    font-size: 13px;
+  }
+}
+@media (min-width: 801px) and (max-aspect-ratio: 13/10) {
+  .hero.realWorkshop .buildFilm {
+    margin-block: auto;
+    mask-image: linear-gradient(transparent, black 10%, black 72%, transparent);
+  }
+}
+@media (max-width: 800px) {
+  .hero.erection.realWorkshop {
+    --fh: 56.25vw;
+    padding-top: calc(145px + var(--fh));
+    min-height: max(100svh, calc(590px + var(--fh)));
+    padding-bottom: 144px;
+  }
+  .hero.realWorkshop .buildFilm {
+    inset: 89px 0 auto;
+    height: var(--fh);
+    max-height: none;
+    mask-image: none;
+  }
+  .hero.erection.realWorkshop:after {
+    background: none;
+  }
+  .hero.erection.realWorkshop .cutControls {
+    top: calc(72px + var(--fh));
+    background: #00224a;
+  }
+  .realWorkshop .director {
+    height: 133px;
+    padding: 0;
+  }
+  .realWorkshop .extra,
+  .realWorkshop .reels small {
+    display: none;
+  }
+  .realWorkshop .reels button {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 14px;
+    gap: 9px;
+    font-size: clamp(10px, 2.9vw, 14px);
+  }
+  .realWorkshop .reels img {
+    width: min(18vw, 96px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .realWorkshop .reels button[aria-pressed="true"]:before,
+  .realWorkshop .reels img {
+    transition: none;
+  }
+}
