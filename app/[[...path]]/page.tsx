@@ -1,3 +1,4 @@
+import { Feature } from "../features";
 import { Phone, Mail, MapPin, ShieldCheck, Users } from "lucide-react";
 import { Studio, Selected, Workshop } from "../studio";
 import Image from "next/image";
@@ -6,7 +7,6 @@ import { notFound } from "next/navigation";
 import {
   all,
   pages,
-  services,
   projects,
   news,
   contact,
@@ -80,7 +80,7 @@ function Story() {
 }
 function Location() {
   return (
-    <section className="location pad">
+    <section id="ubicacion" className="location pad">
       <div>
         <div className="tag">Cómo llegar</div>
         <h2>Visítanos en Épila</h2>
@@ -140,7 +140,7 @@ function Details({ p }: { p: Entry }) {
   );
   return (
     <>
-      {[1, 4, 6, 7, -1].includes(id) && (
+      {[1, -1].includes(id) && (
         <section className="split">
           <div>
             {id === 1 && <Stats />}
@@ -149,54 +149,6 @@ function Details({ p }: { p: Entry }) {
                 {p.category ? "Archivo de trabajos" : "Especialidad"}
               </div>
             )}
-            {(id === 4
-              ? [
-                  [
-                    "Corte y conformado",
-                    "Cizalla y plegadora CNC, sierras de cinta y curvadoras de tubo, chapa y perfiles.",
-                  ],
-                  [
-                    "Mecanizado y unión",
-                    "Prensa, torno y fresa. Taladros de columna y de base magnética para estructuras. Soldadura automática y TIG para aluminio e inoxidable.",
-                  ],
-                  [
-                    "Pintura y secado",
-                    "200 m² para pintura y secado, con sistema de aspiración.",
-                  ],
-                ]
-              : id === 7
-                ? [
-                    [
-                      "Industria",
-                      "Indica el equipo, las condiciones de uso y los tiempos de parada.",
-                    ],
-                    [
-                      "Construcción",
-                      "Comparte los planos y la secuencia prevista de montaje.",
-                    ],
-                    [
-                      "Particulares",
-                      "Un croquis con medidas y fotos del espacio ayuda a definir el encargo.",
-                    ],
-                  ]
-                : id === 6
-                  ? [
-                      [
-                        "Fabricación",
-                        "Del plano al montaje, coordinamos el corte, el curvado de chapa y perfiles, el mecanizado y la soldadura. En obra, el equipo se encarga del ensamblaje de las estructuras.",
-                      ],
-                      [
-                        "Protección y acabado",
-                        "El taller contempla imprimación y opciones de galvanizado o esmalte al horno según el proyecto.",
-                      ],
-                    ]
-                  : []
-            ).map(([a, b]) => (
-              <div key={a}>
-                <h3>{a}</h3>
-                <p>{b}</p>
-              </div>
-            ))}
             {p.source && (
               <a className="more" href={p.source}>
                 Ver publicación original ↗
@@ -222,7 +174,7 @@ function Details({ p }: { p: Entry }) {
           Siguiente trabajo · {projects[(index + 1) % projects.length].title} →
         </Link>
       )}
-      {(id === -1 || id === 7) && (
+      {id === -1 && (
         <section className="related">
           <h2>
             {related.length
@@ -237,10 +189,8 @@ function Details({ p }: { p: Entry }) {
           />
         </section>
       )}
-      {id === 2 && <Cards list={services} />}
-      {id === 3 && <Cards list={projects} filter />}
-      {id === 8 && <Archive />}
-      {(id === 5 || id >= 10) && (
+
+      {id >= 10 && (
         <address>
           <div>
             <Phone />
@@ -263,7 +213,7 @@ function Details({ p }: { p: Entry }) {
           </div>
         </address>
       )}
-      {(id === 9 || id === 5) && <Quote />}
+      {id === 9 && <Quote />}
     </>
   );
 }
@@ -308,8 +258,11 @@ export default async function Page(props: Props) {
             <Archive />
           </section>
         </>
+      ) : [2, 3, 4, 5, 6, 7, 8].includes(pages.indexOf(p)) ? (
+        <Feature slug={p.slug} />
       ) : (
         <>
+          {" "}
           <div className="pad dark interior panorama">
             <Image fill unoptimized alt="" src={photo(p.image)} priority />
             <div className="tag">
@@ -330,8 +283,7 @@ export default async function Page(props: Props) {
           >
             <Details p={p} />
           </div>
-          {(p.slug === "servicios/mecanizados" ||
-            p.slug === "medios-productivos") && <Cinema />}
+          {p.slug === "servicios/mecanizados" && <Cinema />}
         </>
       )}
       {(!p.slug || p.slug === "contacto") && <Location />}

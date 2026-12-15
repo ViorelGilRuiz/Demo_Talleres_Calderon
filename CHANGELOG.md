@@ -10,3 +10,5 @@ Portada audiovisual, nueva composición editorial, mosaico de obras, selector de
 Portada animada en cuatro fases con navegación temporal, reproducción, pausa y pantalla completa. Mapa local y enlaces de ruta en inicio y contacto. Cabecera conservada.
 ## 2.2 · Revisión previa a presentación
 Secciones centradas, tarjetas alineadas, selector móvil compacto, formularios a dos columnas en escritorio, pie organizado por tema y prueba de regresión de márgenes.
+## 3.0 · Páginas interiores
+Nuevas vistas de Calidad, Servicios, Medios productivos, Clientes, Trabajos realizados, Contacto y Novedades. Se incorporan recorridos por fases y sectores, selector de año, reproducción en pantalla y acceso al mapa desde contacto.

@@ -37,6 +37,10 @@ test("rutas, navegación, accesibilidad y formulario", async ({ page }) => {
         [
           "",
           "empresa",
+          "calidad",
+          "clientes",
+          "novedades",
+          "medios-productivos",
           "trabajos",
           "presupuesto",
           "servicios",
@@ -184,6 +188,10 @@ test("Retícula y márgenes en móvil, tableta y escritorio", async ({ page }) =
     "presupuesto",
     "trabajos",
     "empresa",
+    "calidad",
+    "clientes",
+    "novedades",
+    "medios-productivos",
   ]) {
     await page.goto(base + "/" + path);
     await page.evaluate(() => document.fonts.ready);
@@ -212,12 +220,18 @@ test("Retícula y márgenes en móvil, tableta y escritorio", async ({ page }) =
           const rect = elem.getBoundingClientRect();
           if (
             !elem.matches(".street") &&
+            !elem.closest(".desk") &&
             Math.abs(rect.left + rect.right - innerWidth) > 2
           )
             result.push(elem.className + " descentrado");
           if (elem.scrollWidth > elem.clientWidth + 1)
             result.push(elem.className + " ancho");
         }
+        const desk = document
+          .querySelector(".desk form")
+          ?.getBoundingClientRect();
+        if (desk && Math.abs(innerWidth - x - desk.right) > 2)
+          result.push("Margen del formulario");
         const rows = Array.from(
           document.querySelectorAll(".story .stats > div"),
           (el) => Math.round(el.getBoundingClientRect().top),
@@ -230,4 +244,30 @@ test("Retícula y márgenes en móvil, tableta y escritorio", async ({ page }) =
       expect.soft(issues, path + " " + width).toEqual([]);
     }
   }
+});
+test("Visita a las siete secciones", async ({ page }) => {
+  await page.goto(base + "/calidad");
+  await page.locator(".qrow button").last().click();
+  await expect(page.locator(".answer")).toContainText("imprimación");
+  await page.goto(base + "/clientes");
+  await page.getByRole("button", { name: "Particulares" }).click();
+  await expect(page.locator(".sectorCard")).toContainText("barandillas");
+  await page.goto(base + "/novedades");
+  await page.getByRole("button", { name: "2012" }).click();
+  await expect(page.locator(".stories article")).toHaveCount(2);
+  await page.goto(base + "/servicios");
+  await expect(page.locator(".serviceDeck a")).toHaveCount(8);
+  await page.goto(base + "/medios-productivos");
+  await page.locator(".model button").nth(1).click();
+  await expect(page.locator(".explain")).toContainText("Torno");
+  await page.goto(base + "/contacto");
+  await page.locator('a[href="#ubicacion"]').click();
+  await expect(page.locator(".street")).toBeInViewport();
+  await page.goto(base + "/trabajos");
+  const video = page.locator(".mast video");
+  await expect
+    .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThan(0.1);
+  await page.locator(".mast .round").click();
+  await expect(video).toHaveJSProperty("paused", true);
 });

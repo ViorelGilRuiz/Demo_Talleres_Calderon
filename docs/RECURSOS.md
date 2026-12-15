@@ -17,3 +17,5 @@ La muestra CNC de Vandurit inserti se reutiliza como fondo silenciado en la port
 ## 2.1 · Nave y mapa
 Animación original de 16 segundos creada con geometría 3D en Three.js y codificada con FFmpeg. Archivos nave.mp4, nave.webm y fotogramas en public/videos. El vídeo de torno se mantiene en la sección de mecanizado. Fuentes del modelo en modelo-nave.zip.
 Mapa local de elaboración propia a partir de [OpenStreetMap](https://www.openstreetmap.org/copyright), datos © OpenStreetMap contributors bajo ODbL. La posición del marcador procede del [directorio de Épila](https://bienvenidosaepila.es/Listado/talleres-calderon-construcciones-metalicas/). Los enlaces externos se abren al pulsar.
+## 3.0 · Edición interior
+Las imágenes 25 a 28 son recreaciones generadas con OpenAI para ilustrar medición, movimiento de cargas, asesoramiento y estructuras. No representan personal, clientes ni medios reales. La portada de Trabajos y la secuencia de Servicios reutilizan la animación 3D propia. Calidad y Medios productivos reutilizan las muestras externas acreditadas junto al reproductor.

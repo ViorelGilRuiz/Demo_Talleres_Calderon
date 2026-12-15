@@ -4,13 +4,16 @@ import "@fontsource/manrope/latin-700.css";
 import "./style.css";
 import "./studio.css";
 import "./layout.css";
+import "./features.css";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowUp } from "lucide-react";
 import { Header, Effects } from "./ui";
 import { pages, contact } from "./data";
 import Link from "next/link";
 export const metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3410"),
+  metadataBase: new URL(
+    process.env.SITE_URL || process.env.URL || "http://localhost:3410",
+  ),
   robots: { index: false, follow: false },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

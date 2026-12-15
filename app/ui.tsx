@@ -135,7 +135,7 @@ export function Header() {
       </dialog>
       {review && process.env.NEXT_PUBLIC_REVIEW !== "false" && (
         <aside>
-          <span>Demo v2.2</span>
+          <span>Demo v3.0</span>
           <small>
             Talleres Calderón · Imágenes ilustrativas · Desarrollado por
             Ibersoft
@@ -163,7 +163,9 @@ export function Effects() {
         gsap.registerPlugin(ScrollTrigger);
         const ctx = gsap.context(() => {
           gsap.utils
-            .toArray<HTMLElement>(".cards, .newsList")
+            .toArray<HTMLElement>(
+              ".cards, .newsList, .serviceDeck, .machines > div:last-child, .stories",
+            )
             .forEach((group) => {
               gsap.from(Array.from(group.children).slice(0, 3), {
                 clipPath: "inset(0 0 16% 0)",
@@ -183,11 +185,12 @@ export function Effects() {
                 scrollTrigger: { trigger: el, start: "top 96%", once: true },
               });
           });
-          if (document.querySelector(".scene"))
-            gsap.to(".scene", {
-              yPercent: 8,
+          if (document.querySelector(".feature .mast figure img"))
+            gsap.to(".feature .mast figure img", {
+              scale: 1.13,
+              yPercent: 5,
               scrollTrigger: {
-                trigger: ".hero",
+                trigger: ".mast",
                 scrub: true,
                 start: "top top",
                 end: "bottom top",
