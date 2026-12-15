@@ -1,0 +1,12 @@
+# 1.0.0 · Demo privada
+Primera versión con auditoría, catálogo, galería filtrable, formularios simulados y configuración para staging. Revisión de contraste, recorte móvil, animación de entrada y variedad de imágenes. Pendientes las aprobaciones indicadas en docs/CONTENIDOS.md.
+## 1.1 · Identidad azul y blanca
+Se recuperan la cabecera blanca y los tonos azules de la identidad original. Se actualizan controles, fondos, filtros y destacados.
+## 1.2 · Portada y procesos
+Cabecera con la marca original, directorio de trabajos, archivo de novedades en portada, vídeos externos de mecanizado y revelado escalonado de tarjetas.
+## 2.0 · Diseño interactivo
+Portada audiovisual, nueva composición editorial, mosaico de obras, selector de especialidades, modelo interactivo del taller y cabeceras interiores con fotografías ilustrativas.
+## 2.1 · Montaje de nave
+Portada animada en cuatro fases con navegación temporal, reproducción, pausa y pantalla completa. Mapa local y enlaces de ruta en inicio y contacto. Cabecera conservada.
+## 2.2 · Revisión previa a presentación
+Secciones centradas, tarjetas alineadas, selector móvil compacto, formularios a dos columnas en escritorio, pie organizado por tema y prueba de regresión de márgenes.
