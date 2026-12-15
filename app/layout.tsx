@@ -5,6 +5,7 @@ import "./style.css";
 import "./studio.css";
 import "./layout.css";
 import "./features.css";
+import "./finish.css";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowUp } from "lucide-react";
 import { Header, Effects } from "./ui";
@@ -26,7 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         <Effects />
         {children}
-        <footer className="pad dark">
+        <footer className="pad dark foundry">
           <div className="footTop">
             <Link prefetch={false} href="/">
               <Image
@@ -37,6 +38,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 unoptimized
               />
             </Link>
+            <p>
+              Construcciones metálicas <span>Épila, Zaragoza</span>
+            </p>
             <a href="#main" aria-label="Volver arriba">
               <ArrowUp size={19} />
             </a>
@@ -73,7 +77,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a href="https://www.google.com/maps/dir/?api=1&destination=41.59161176413265,-1.269798056773046">
                 <MapPin size={16} />
                 <span>
-                  Polígono Valdemuel, nave 5<br />
+                  Av. Opel España, nave 5<br />
                   50290 Épila, Zaragoza
                 </span>
               </a>

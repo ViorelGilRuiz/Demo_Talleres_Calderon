@@ -1,4 +1,5 @@
 "use client";
+import { Sound } from "./sound";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +33,7 @@ const editions: Record<
   calidad: [
     "La precisión",
     "empieza en el plano.",
-    "Desde el diseño en 2D y 3D hasta la protección del acero, cada decisión influye en el montaje final.",
+    "Definimos las medidas en plano, elegimos el acero y preparamos el acabado que protegerá cada pieza.",
     "Ver el proceso",
     25,
   ],
@@ -46,7 +47,7 @@ const editions: Record<
   "medios-productivos": [
     "Capacidad",
     "industrial.",
-    "Un recorrido por los equipos que cortan, conforman y mueven el acero en nuestra nave de Épila.",
+    "En los 1.150 m² del taller de Épila cortamos, plegamos y mecanizamos el acero antes del montaje.",
     "Visitar el taller",
     26,
   ],
@@ -60,7 +61,7 @@ const editions: Record<
   trabajos: [
     "Acero",
     "en obra.",
-    "Explora el archivo de estructuras, carpintería metálica e instalaciones industriales por tipo de trabajo.",
+    "Del primer pórtico a la cubierta. Sigue el montaje en 3D y descubre nuestras obras de estructura y carpintería metálica.",
     "Abrir galería",
     28,
     "nave",
@@ -68,7 +69,7 @@ const editions: Record<
   contacto: [
     "Hablemos",
     "de tu proyecto.",
-    "Comparte una idea, un croquis o una necesidad de mantenimiento con el equipo de Épila.",
+    "Cuéntanos qué pieza o estructura necesitas. Si ya tienes un croquis, envíalo al equipo de Épila por correo.",
     "Ver contacto",
     23,
   ],
@@ -115,7 +116,9 @@ function Film({ name }: { name: string }) {
         onPause={() => set(false)}
         preload="none"
         poster={
-          name === "nave" ? "/videos/nave9.jpg" : "/videos/" + name + ".jpg"
+          name === "nave"
+            ? "/videos/preview/estructura.jpg"
+            : "/videos/" + name + ".jpg"
         }
         aria-label={
           name === "nave"
@@ -123,9 +126,24 @@ function Film({ name }: { name: string }) {
             : "Ejemplo externo de mecanizado"
         }
       >
-        <source src={"/videos/" + name + ".mp4"} type="video/mp4" />
-        <source src={"/videos/" + name + ".webm"} type="video/webm" />
+        <source
+          src={
+            (name === "nave"
+              ? "/videos/preview/estructura-musica"
+              : "/videos/" + name) + ".mp4"
+          }
+          type="video/mp4"
+        />
+        <source
+          src={
+            (name === "nave"
+              ? "/videos/preview/estructura-musica"
+              : "/videos/" + name) + ".webm"
+          }
+          type="video/webm"
+        />
       </video>
+      {name === "nave" && <Sound video={ref} />}
       <button
         className="round"
         aria-label={moving ? "Pausar animación" : "Reproducir animación"}

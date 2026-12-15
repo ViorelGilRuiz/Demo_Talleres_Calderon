@@ -1,4 +1,5 @@
 "use client";
+import { Sound } from "./sound";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -164,14 +165,15 @@ export function Effects() {
         const ctx = gsap.context(() => {
           gsap.utils
             .toArray<HTMLElement>(
-              ".cards, .newsList, .serviceDeck, .machines > div:last-child, .stories",
+              ".cards, .newsList, .serviceDeck, .machines > div:last-child, .stories, .assurance, .footColumns",
             )
             .forEach((group) => {
-              gsap.from(Array.from(group.children).slice(0, 3), {
-                clipPath: "inset(0 0 16% 0)",
+              gsap.from(Array.from(group.children).slice(0, 6), {
+                opacity: 0,
+                clearProps: "transform,opacity",
                 y: 18,
-                stagger: 0.09,
-                duration: 0.65,
+                stagger: 0.065,
+                duration: 0.78,
                 ease: "power2.out",
                 scrollTrigger: { trigger: group, start: "top 95%", once: true },
               });
@@ -179,7 +181,9 @@ export function Effects() {
           gsap.utils.toArray<HTMLElement>("main section").forEach((el) => {
             if (el.getBoundingClientRect().top > innerHeight * 0.8)
               gsap.from(el, {
-                y: 24,
+                y: 16,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
                 opacity: 0,
                 duration: 0.6,
                 scrollTrigger: { trigger: el, start: "top 96%", once: true },
@@ -191,7 +195,7 @@ export function Effects() {
               yPercent: 5,
               scrollTrigger: {
                 trigger: ".mast",
-                scrub: true,
+                scrub: 0.6,
                 start: "top top",
                 end: "bottom top",
               },
@@ -392,8 +396,8 @@ export function Hero() {
                 "00:" + String(Math.floor(t)).padStart(2, "0");
           }}
         >
-          <source src="/videos/preview/taller.mp4" type="video/mp4" />
-          <source src="/videos/preview/taller.webm" type="video/webm" />
+          <source src="/videos/preview/luz-musica.mp4" type="video/mp4" />
+          <source src="/videos/preview/luz-musica.webm" type="video/webm" />
         </video>
       </div>
       <div className="intro">
@@ -403,8 +407,8 @@ export function Hero() {
           <span>metálicas.</span>
         </h1>
         <p>
-          Más de 40 años diseñando, fabricando y montando estructuras de acero
-          para naves industriales.
+          Llevamos más de 40 años transformando el acero de nuestro taller de
+          Épila en estructuras para naves industriales.
         </p>
         <div className="heroActions">
           <CTA />
@@ -414,6 +418,7 @@ export function Hero() {
         </div>
       </div>
       <div className="cutControls">
+        <Sound video={vid} />
         <button
           className="pause"
           aria-label={playing ? "Pausar vídeo" : "Reproducir vídeo"}
@@ -674,5 +679,49 @@ export function Quote() {
       </button>
       <p role="status">{msg}</p>
     </form>
+  );
+}
+
+export function SiteMap() {
+  const [level, zoom] = useState(1);
+  return (
+    <div
+      className="siteMap"
+      role="region"
+      aria-label="Mapa del taller en Épila"
+    >
+      <div
+        className="cartography"
+        style={{ transform: "scale(" + [1, 1.33, 1.85, 2.4][level] + ")" }}
+      />
+      <a
+        className="mapPin"
+        href="https://www.openstreetmap.org/?mlat=41.591612&mlon=-1.269798#map=17/41.591612/-1.269798"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ampliar la ubicación en OpenStreetMap"
+      >
+        Talleres Calderón <ArrowUpRight size={16} />
+      </a>
+      <div className="mapTools">
+        <button
+          disabled={level === 3}
+          aria-label="Acercar mapa"
+          onClick={() => zoom(level + 1)}
+        >
+          +
+        </button>
+        <button
+          disabled={!level}
+          aria-label="Alejar mapa"
+          onClick={() => zoom(level - 1)}
+        >
+          −
+        </button>
+      </div>
+      <a className="mapCredit" href="https://www.openstreetmap.org/copyright">
+        © OpenStreetMap contributors
+      </a>
+    </div>
   );
 }

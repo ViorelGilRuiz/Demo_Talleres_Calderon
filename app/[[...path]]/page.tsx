@@ -78,12 +78,13 @@ function Story() {
     </section>
   );
 }
+import { SiteMap } from "../ui";
 function Location() {
   return (
-    <section id="ubicacion" className="location pad">
+    <section id="ubicacion" className="location pad visit">
       <div>
-        <div className="tag">Cómo llegar</div>
-        <h2>Visítanos en Épila</h2>
+        <div className="tag">Épila · Zaragoza</div>
+        <h2>Ven al taller</h2>
         <p>
           Polígono Industrial Valdemuel
           <br />
@@ -96,22 +97,10 @@ function Location() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Cómo llegar ↗
+          Abrir ruta en Google Maps ↗
         </a>
       </div>
-      <div className="street">
-        <a
-          href="https://www.openstreetmap.org/?mlat=41.591612&mlon=-1.269798#map=17/41.591612/-1.269798"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Ampliar la ubicación en OpenStreetMap"
-        >
-          <span>Talleres Calderón</span>
-        </a>
-        <a href="https://www.openstreetmap.org/copyright">
-          © OpenStreetMap contributors
-        </a>
-      </div>
+      <SiteMap />
     </section>
   );
 }
@@ -243,8 +232,8 @@ export default async function Page(props: Props) {
                 </h3>
                 <p>
                   {i === 6
-                    ? "Diseño en 2D y 3D, selección de materiales y acabados para proteger cada superficie."
-                    : "Una pieza de recambio, una escalera a medida o una estructura completa. Descubre qué necesitamos para estudiar tu encargo."}
+                    ? "Del plano en 3D al tratamiento de la superficie, cada pieza se prepara para las condiciones de la obra."
+                    : "¿Una escalera a medida, un recambio o una nave completa? Consulta qué datos necesitamos para preparar tu propuesta."}
                 </p>
                 <span className="see">
                   Ver {pages[i].title.toLowerCase()} ↗
@@ -289,7 +278,7 @@ export default async function Page(props: Props) {
       {(!p.slug || p.slug === "contacto") && <Location />}
       {!["presupuesto", "contacto"].includes(p.slug) && (
         <section className="pad call">
-          <h2>Hablemos de tu próximo proyecto.</h2>
+          <h2>¿Qué necesitas fabricar?</h2>
           <CTA />
         </section>
       )}
