@@ -9,15 +9,15 @@ type Engine = {
   load: (name: ModelName) => void;
   go: (step: number) => void;
   run: (on: boolean) => void;
+  rotate: (direction: number) => void;
   stop: () => void;
 };
 
 async function start(
   canvas: HTMLCanvasElement,
-  first: ModelName,
+
   still: boolean,
   onStep: (step: number) => void,
-  onReady: () => void,
 ): Promise<Engine> {
   const [T, { OrbitControls }, { RoomEnvironment }, { build }] =
     await Promise.all([
@@ -26,8 +26,10 @@ async function start(
       import("three/examples/jsm/environments/RoomEnvironment.js"),
       import("./modelos"),
     ]);
+  if (!canvas.getContext("webgl2", { antialias: true, alpha: true }))
+    throw Error("WebGL2");
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  let ratio = Math.min(devicePixelRatio, 2),
+  let ratio = Math.min(devicePixelRatio, canvas.clientWidth < 600 ? 1.5 : 2),
     pace = 16,
     shown = 0;
   gl.setPixelRatio(ratio);
@@ -38,12 +40,15 @@ async function start(
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(30, 1, 0.1, 300);
   const pmrem = new T.PMREMGenerator(gl);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  const room = new RoomEnvironment();
+  const env = pmrem.fromScene(room, 0.04);
+  room.dispose();
   scene.environment = env.texture;
   scene.environmentIntensity = 0.75;
   const sun = new T.DirectionalLight(0xffffff, 2.3);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const resolution = canvas.clientWidth < 600 ? 1024 : 2048;
+  sun.shadow.mapSize.set(resolution, resolution);
   sun.shadow.normalBias = 0.03;
   sun.shadow.radius = 5;
   scene.add(sun, sun.target);
@@ -67,7 +72,7 @@ async function start(
   });
 
   let model: Scene3D | undefined,
-    name = first,
+    name: ModelName = "nave",
     p = 0,
     step = 0,
     hold = 0,
@@ -89,6 +94,9 @@ async function start(
     model?.update(p, performance.now() / 1000);
     gl.render(scene, camera);
   };
+  controls.addEventListener("change", () => {
+    if (!on && model) draw();
+  });
   const loop = (now: number) => {
     if (!on) return;
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -166,17 +174,29 @@ async function start(
       controls.update();
       fit();
     },
+    rotate(direction) {
+      controls.autoRotate = false;
+      camera.position
+        .sub(controls.target)
+        .applyAxisAngle(new T.Vector3(0, 1, 0), (direction * Math.PI) / 12)
+        .add(controls.target);
+      controls.update();
+      draw();
+    },
     go(next) {
       auto = false;
       hold = 0;
       step = next;
-      p = still ? next + 1 : next;
+      p = next + 1;
       onStep(next);
       if (!on || still) draw();
     },
     run(value) {
       if (value === on) return;
       on = value;
+      controls.enableDamping = value;
+      controls.autoRotate = value && !still;
+      if (value) auto = true;
       last = performance.now();
       if (on) frame = requestAnimationFrame(loop);
       else cancelAnimationFrame(frame);
@@ -191,13 +211,13 @@ async function start(
       pmrem.dispose();
       floor.geometry.dispose();
       floor.material.dispose();
+      sun.shadow.dispose();
       gl.dispose();
     },
   };
   const size = new ResizeObserver(fit);
   size.observe(canvas);
-  engine.load(first);
-  onReady();
+
   return engine;
 }
 
@@ -207,41 +227,63 @@ export function Model({ name }: { name: ModelName }) {
   const wanted = useRef(name);
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const paused = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const [failed, fail] = useState(false);
+  const paused = useRef(false),
+    visible = useRef(false),
+    pending = useRef<number | null>(null);
   const { steps, label } = models[name];
+  function sync() {
+    const active = !paused.current && visible.current && !document.hidden;
+    engine.current?.run(active);
+    setPlaying(!!engine.current && active);
+  }
   useEffect(() => {
-    const el = canvas.current!;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const el = canvas.current!,
+      mq = matchMedia("(prefers-reduced-motion: reduce)");
     let gone = false,
-      starting = false,
-      visible = false;
-    const sync = () =>
-      engine.current?.run(visible && !paused.current && !document.hidden);
-    const watch = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible && !starting) {
-          starting = true;
-          start(el, wanted.current, still, setStep, () => setReady(true))
-            .then((made) => {
-              if (gone) return made.stop();
-              engine.current = made;
-              made.load(wanted.current);
-              sync();
-            })
-            .catch(() => setPlaying(false)); // sin WebGL queda la imagen fija
-        }
-        sync();
-      },
-      { rootMargin: "150px" },
-    );
+      starting = false;
+    paused.current = mq.matches;
+    const motion = () => {
+      paused.current = mq.matches;
+      sync();
+    };
+    const lost = () => {
+      engine.current?.stop();
+      engine.current = null;
+      fail(true);
+      setReady(false);
+      setPlaying(false);
+    };
+    const watch = new IntersectionObserver(([entry]) => {
+      visible.current = entry.isIntersecting;
+      if (visible.current && !starting) {
+        starting = true;
+        start(el, mq.matches, setStep)
+          .then((made) => {
+            if (gone) return made.stop();
+            engine.current = made;
+            made.load(wanted.current);
+            if (pending.current !== null) made.go(pending.current);
+            setReady(true);
+            sync();
+          })
+          .catch(() => {
+            if (!gone) lost();
+          });
+      }
+      sync();
+    });
     watch.observe(el);
     document.addEventListener("visibilitychange", sync);
+    mq.addEventListener("change", motion);
+    el.addEventListener("webglcontextlost", lost);
     return () => {
       gone = true;
       watch.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      mq.removeEventListener("change", motion);
+      el.removeEventListener("webglcontextlost", lost);
       engine.current?.stop();
       engine.current = null;
     };
@@ -249,34 +291,50 @@ export function Model({ name }: { name: ModelName }) {
   useEffect(() => {
     if (wanted.current === name) return;
     wanted.current = name;
+    pending.current = null;
+    setStep(0);
     engine.current?.load(name);
-  }, [name]);
+    if (paused.current) engine.current?.go(steps.length - 1);
+    sync();
+  }, [name, steps.length]);
   const current = Math.min(step, steps.length - 1);
   return (
     <div className="model" data-model={name} data-ready={ready}>
       <div className="stage">
         {!ready && (
-          <Image src={`/modelos/${name}.webp`} alt="" fill unoptimized />
+          <Image src={`/modelos/${name}.webp`} alt={label} fill unoptimized />
         )}
         <canvas
           ref={canvas}
+          aria-hidden={!ready}
+          tabIndex={ready ? 0 : -1}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+              e.preventDefault();
+              engine.current?.rotate(e.key === "ArrowLeft" ? -1 : 1);
+            }
+          }}
           role="img"
           aria-label={`Modelo 3D: ${label}. ${steps[current][0]}`}
         />
-        <span className="hint">
-          <Rotate3d size={17} /> Arrastra para girar
-        </span>
-        <button
-          className="modelPlay"
-          aria-label={playing ? "Pausar modelo" : "Reanudar modelo"}
-          onClick={() => {
-            paused.current = playing;
-            setPlaying(!playing);
-            engine.current?.run(!playing);
-          }}
-        >
-          {playing ? <Pause size={17} /> : <Play size={17} />}
-        </button>
+        {failed && <span className="hint">Vista estática</span>}
+        {ready && (
+          <>
+            <span className="hint">
+              <Rotate3d size={17} /> Arrastra o usa ← →
+            </span>
+            <button
+              className="modelPlay"
+              aria-label={playing ? "Pausar modelo" : "Reanudar modelo"}
+              onClick={() => {
+                paused.current = playing;
+                sync();
+              }}
+            >
+              {playing ? <Pause size={17} /> : <Play size={17} />}
+            </button>
+          </>
+        )}
       </div>
       <ol className="steps">
         {steps.map(([title, text], i) => (
@@ -284,10 +342,11 @@ export function Model({ name }: { name: ModelName }) {
             <button
               aria-pressed={i === current}
               onClick={() => {
-                paused.current = false;
-                setPlaying(true);
+                paused.current = true;
+                pending.current = i;
+                sync();
+                setStep(i);
                 engine.current?.go(i);
-                engine.current?.run(true);
               }}
             >
               <b>{title}</b>

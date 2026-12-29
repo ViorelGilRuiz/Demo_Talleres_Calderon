@@ -141,7 +141,12 @@ test("Portada, menú móvil y galería", async ({ page }) => {
   await expect(page.locator(".gallery button")).toHaveCount(works.length);
   await page.locator(".gallery button").first().click();
   await page.getByRole("button", { name: "Siguiente" }).click();
-  await expect(page.locator(".lightbox strong")).toHaveText(works[1].title);
+  await expect(page.locator(".lightbox strong span")).toHaveText(
+    works[1].title,
+  );
+  await expect(page.locator(".lightbox strong small")).toHaveText(
+    "2 / " + works.length,
+  );
   await page.keyboard.press("Escape");
   await expect(page.locator(".lightbox")).toBeHidden();
   await page.setViewportSize({ width: 390, height: 844 });

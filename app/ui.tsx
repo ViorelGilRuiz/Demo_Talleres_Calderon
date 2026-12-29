@@ -12,7 +12,8 @@ import {
   Play,
   X,
 } from "lucide-react";
-import { Sound } from "./sound";
+import { usePlayback } from "./playback";
+
 import { Film } from "./film";
 import { Model } from "./modelo";
 import { models, type ModelName } from "./pasos";
@@ -88,20 +89,32 @@ export function Hero() {
   const [playing, play] = useState(false),
     [active, mark] = useState(0);
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const playback = usePlayback(video);
+  const [staticMode, setStills] = useState(false);
   useEffect(() => {
     const v = video.current!;
-    if (calm()) v.currentTime = chapters[3].still;
-    else v.play().catch(() => {});
+    const check = () => {
+      if (v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || v.error)
+        setStills(true);
+    };
+    check();
+    const id = setTimeout(check, 2000);
+    return () => clearTimeout(id);
   }, []);
   return (
     <section className="hero">
       <video
         ref={video}
-        poster="/videos/portada.jpg"
+        poster={
+          staticMode
+            ? "/videos/capitulo-" + active + ".webp"
+            : "/videos/portada.jpg"
+        }
+        onError={() => setStills(true)}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label="El trabajo de Talleres Calderón, desde el taller hasta el montaje en obra"
         onPlaying={() => play(true)}
         onPause={() => play(false)}
@@ -121,7 +134,11 @@ export function Hero() {
           type="video/mp4"
           media="(max-width: 800px)"
         />
-        <source src="/videos/portada.mp4" type="video/mp4" />
+        <source
+          onError={() => setStills(true)}
+          src="/videos/portada.mp4"
+          type="video/mp4"
+        />
       </video>
       <div className="heroCopy">
         <h1>
@@ -146,27 +163,28 @@ export function Hero() {
               aria-pressed={active === i}
               data-done={active > i}
               onClick={() => {
-                const v = video.current!;
-                v.currentTime = calm() ? c.still : c.time + 0.1;
-                if (!calm()) v.play().catch(() => {});
+                if (staticMode) {
+                  mark(i);
+                  return;
+                }
+                playback.seek(calm() ? c.still : c.time + 0.1);
               }}
             >
               {c.label}
             </button>
           ))}
         </div>
-        <button
-          className="round"
-          aria-label={playing ? "Pausar vídeo" : "Reproducir vídeo"}
-          onClick={() => {
-            const v = video.current!;
-            if (v.paused) v.play().catch(() => {});
-            else v.pause();
-          }}
-        >
-          {playing ? <Pause size={17} /> : <Play size={17} />}
-        </button>
-        <Sound video={video} />
+        {!staticMode && (
+          <>
+            <button
+              className="round"
+              aria-label={playing ? "Pausar vídeo" : "Reproducir vídeo"}
+              onClick={playback.toggle}
+            >
+              {playing ? <Pause size={17} /> : <Play size={17} />}
+            </button>
+          </>
+        )}
       </div>
     </section>
   );
@@ -290,7 +308,9 @@ export function ServiceViewer() {
 export function Gallery() {
   const box = useRef<HTMLDialogElement>(null);
   const [index, set] = useState(0);
-  const move = (n: number) => set((index + n + works.length) % works.length);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const move = (n: number) =>
+    set((old) => (old + n + works.length) % works.length);
   return (
     <>
       <div className="gallery wrap">
@@ -320,6 +340,24 @@ export function Gallery() {
         className="lightbox"
         ref={box}
         aria-label="Trabajo ampliado"
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          swipe.current =
+            e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+        }}
+        onTouchCancel={() => {
+          swipe.current = null;
+        }}
+        onTouchEnd={(e) => {
+          const start = swipe.current;
+          swipe.current = null;
+          if (!start || e.touches.length) return;
+          const t = e.changedTouches[0],
+            x = t.clientX - start.x,
+            y = t.clientY - start.y;
+          if (Math.abs(x) > 54 && Math.abs(x) > 2 * Math.abs(y))
+            move(x < 0 ? 1 : -1);
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") move(1);
           if (e.key === "ArrowLeft") move(-1);
@@ -337,7 +375,12 @@ export function Gallery() {
           loading="lazy"
         />
         <div>
-          <strong aria-live="polite">{works[index].title}</strong>
+          <strong aria-live="polite">
+            <small>
+              {index + 1} / {works.length}
+            </small>
+            <span>{works[index].title}</span>
+          </strong>
           <button
             className="round"
             aria-label="Anterior"

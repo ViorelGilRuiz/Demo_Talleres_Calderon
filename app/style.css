@@ -792,7 +792,7 @@ img.wide {
 }
 .figures {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   padding-block: clamp(44px, 5vw, 80px);
 }
 .figures div {
@@ -1237,7 +1237,7 @@ main[data-page="contacto"] + footer .ask {
 }
 @media (max-width: 460px) {
   .figures {
-    grid-template-columns: 0.8fr 1.25fr 0.8fr;
+    grid-template-columns: 1fr 1fr;
   }
   .figures div {
     padding-left: 10px;
@@ -1247,5 +1247,45 @@ main[data-page="contacto"] + footer .ask {
   }
   .banner::after {
     width: calc(var(--edge) + 90px);
+  }
+}
+
+.model .stage canvas:focus-visible {
+  outline: 3px solid #0075ad;
+  outline-offset: -4px;
+}
+.model[data-ready="false"] canvas {
+  pointer-events: none;
+  visibility: hidden;
+}
+.lightbox img {
+  touch-action: pan-y pinch-zoom;
+}
+.lightbox strong small {
+  display: block;
+  font:
+    500 13px/1.6 Manrope,
+    sans-serif;
+  letter-spacing: 0.08em;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 550px) {
+  .lightbox div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+  }
+  .lightbox strong {
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+  }
+  .lightbox img {
+    max-height: 55svh;
+    object-fit: contain;
   }
 }

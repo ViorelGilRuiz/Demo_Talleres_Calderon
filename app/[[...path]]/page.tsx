@@ -134,10 +134,7 @@ function Company() {
           <dt>años de oficio</dt>
           <dd>+40</dd>
         </div>
-        <div>
-          <dt>de taller</dt>
-          <dd>3.300 m²</dd>
-        </div>
+
         <div>
           <dt>puentes grúa</dt>
           <dd>3</dd>

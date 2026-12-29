@@ -80,7 +80,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
             <div className="small">
               <span>
-                © Talleres Calderón · Diseñado y desarrollado por IPGSOFT
+                © Talleres Calderón · Diseñado y desarrollado por IPGSOFT.
               </span>
               <span>
                 {legal.map((p) => (
