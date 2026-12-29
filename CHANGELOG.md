@@ -15,3 +15,6 @@ Nuevas vistas de Calidad, Servicios, Medios productivos, Clientes, Trabajos real
 
 ## 4.0 · Indicaciones del cliente
 Nuevo vídeo de portada y cinco clips de procesos montados con el vídeo del taller, en sustitución de muestras externas y animación 3D. Fotografías reales en portada, servicios y taller. Banner animado de clientes, mapa de localizaciones, corte láser y CNC, contenedores y sector farmacéutico. Capacidad actualizada a 3.300 m² y tres puentes grúa. Menú simplificado con teléfono. El formulario prepara un correo sin guardar datos.
+
+## 5.0 · Modelos 3D y contenido esencial
+Nueve modelos 3D interactivos explican el montaje de una nave, una unión atornillada, marquesinas, escaleras, contenedores, depuradoras, corte láser, plegado y mecanizado. Banner y página de clientes con once logotipos. Nueva fotografía de los hermanos, nítida. Cada fotografía aparece una sola vez. Nuevo contacto, nuevo pie y textos más breves. Se retiran fichas de obra, novedades, calidad y medios productivos; sus direcciones redirigen a la página equivalente.

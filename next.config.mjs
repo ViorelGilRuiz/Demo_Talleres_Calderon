@@ -1,6 +1,17 @@
+const to = (destination, ...sources) =>
+  sources.map((source) => ({ source, destination, permanent: false }));
 export default {
   devIndicators: false,
   poweredByHeader: false,
+  // Direcciones de versiones anteriores
+  async redirects() {
+    return [
+      ...to("/servicios", "/servicios/:path+"),
+      ...to("/trabajos", "/trabajos/:path+", "/novedades"),
+      ...to("/empresa", "/calidad", "/medios-productivos"),
+      ...to("/contacto", "/presupuesto"),
+    ];
+  },
   async headers() {
     return [
       {

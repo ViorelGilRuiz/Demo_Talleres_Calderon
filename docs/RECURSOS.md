@@ -1,4 +1,10 @@
 # Registro de recursos
+## 5.0 · Recursos en uso
+- `public/fotos`: fotogramas de «Talleres Calderon.mp4». `hermanos` corresponde al segundo 295. Los archivos `-3d` son imágenes de los modelos propios.
+- `public/marcas`: logotipos de clientes, propiedad de sus titulares. Confirmar con el cliente la autorización de cada marca antes de abrir la web a buscadores.
+- `public/modelos`: imágenes de los modelos 3D propios, hechos con Three.js (MIT). Son ilustrativos.
+- Las ilustraciones generadas con OpenAI de versiones anteriores ya no se usan.
+
 ## 4.0 · Material real
 Las imágenes 30 a 47 y todos los vídeos de public/videos proceden de «Talleres Calderon.mp4», facilitado por el cliente. El original es una producción difundida por FEDIVALCA. Confirmar permiso de reutilización y de las personas que aparecen. Montaje reproducible con tools/montaje.mjs. tools/musica.m4a es la música de la versión 3.0, licencia por confirmar. Los apartados siguientes sobre vídeos externos y animación 3D describen versiones anteriores.
 

@@ -1,237 +1,239 @@
-import { Feature } from "../features";
-import { ClientBanner, WorksMap } from "../clientes";
-import { Phone, Mail, MapPin } from "lucide-react";
-import { Studio, Selected, Workshop } from "../studio";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { all, pages, projects, contact, photo, type Entry } from "../data";
-import { Cinema, Hero, Cards, Viewer, Quote, CTA } from "../ui";
+import { ArrowUpRight } from "lucide-react";
+import { all, contact, services } from "../data";
+import { WorksMap } from "../mapa";
+import {
+  Films,
+  Gallery,
+  Hero,
+  LogoBanner,
+  LogoWall,
+  Process,
+  Quote,
+  ServiceViewer,
+} from "../ui";
+
 type Props = { params: Promise<{ path?: string[] }> };
+export const dynamicParams = false;
 export function generateStaticParams() {
-  return all.map((p) => ({ path: p.slug ? p.slug.split("/") : [] }));
+  return all.map((p) => ({ path: p.slug ? [p.slug] : [] }));
 }
 async function find({ params }: Props) {
-  const slug = (await params).path?.join("/") || "";
-  return all.find((p) => p.slug === slug) || notFound();
+  const slug = (await params).path?.join("/") ?? "";
+  return all.find((p) => p.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
-  const p = await find(props),
-    title =
-      (p.slug ? p.title : "Construcciones metálicas") + " | Talleres Calderón";
+  const p = await find(props);
+  const title =
+    (p.slug ? p.title : "Estructuras metálicas en Épila, Zaragoza") +
+    " | Talleres Calderón";
   return {
     title,
     description: p.text,
-    openGraph: { title, description: p.text, images: [photo(p.image)] },
+    openGraph: {
+      title,
+      description: p.text,
+      images: ["/fotos/atardecer.webp"],
+    },
   };
 }
-function Stats() {
+
+const picks = [
+  [
+    "atardecer",
+    "Estructuras metálicas",
+    "Estructura de una nave terminada, con el sol bajo al fondo",
+  ],
+  [
+    "escalera",
+    "Escaleras y barandillas",
+    "Escalera interior con barandilla curva de acero inoxidable",
+  ],
+  [
+    "deposito",
+    "Depuradoras de agua",
+    "Tuberías y rejillas en el interior de un depósito",
+  ],
+];
+function Home() {
   return (
-    <div className="stats">
+    <>
+      <Hero />
+      <LogoBanner />
+      <Process />
+      <section className="picks wrap">
+        <div className="split">
+          <h2>Trabajos realizados</h2>
+          <Link className="more" href="/trabajos">
+            Ver todos <ArrowUpRight size={19} />
+          </Link>
+        </div>
+        <div>
+          {picks.map(([image, title, alt]) => (
+            <figure key={image}>
+              <Image src={`/fotos/${image}.webp`} alt={alt} fill unoptimized />
+              <figcaption>{title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section className="index">
+        <div className="wrap">
+          <h2>¿Qué necesitas fabricar?</h2>
+          <ul>
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link href={"/servicios#" + s.id}>
+                  {s.title}
+                  <ArrowUpRight />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="family wrap">
+        <Image
+          src="/fotos/hermanos.webp"
+          alt="Los hermanos Calderón, sonrientes, junto a la plegadora del taller"
+          width={1600}
+          height={900}
+          unoptimized
+        />
+        <div>
+          <h2>Una familia, un oficio</h2>
+          <p>
+            Los hermanos Calderón continúan el oficio que la familia empezó a
+            principios de los años 80: trabajar el metal, desde el plano hasta
+            el montaje.
+          </p>
+          <Link className="more" href="/empresa">
+            Conoce la empresa <ArrowUpRight size={19} />
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
+function Company() {
+  return (
+    <>
+      <Image
+        className="wide wrap"
+        src="/fotos/oficina2.webp"
+        alt="Tres personas del equipo revisan un proyecto en la oficina"
+        width={1280}
+        height={720}
+        unoptimized
+        priority
+      />
+      <dl className="figures wrap">
+        <div>
+          <dt>años de oficio</dt>
+          <dd>+40</dd>
+        </div>
+        <div>
+          <dt>de taller</dt>
+          <dd>3.300 m²</dd>
+        </div>
+        <div>
+          <dt>puentes grúa</dt>
+          <dd>3</dd>
+        </div>
+      </dl>
+      <section className="floor">
+        <div className="wrap split">
+          <h2>Todo empieza en el banco de trabajo</h2>
+          <p>
+            Cortamos, plegamos, soldamos y mecanizamos en la misma nave. Así
+            controlamos las medidas y los plazos de principio a fin.
+          </p>
+        </div>
+        <Films />
+      </section>
+    </>
+  );
+}
+function Contact() {
+  return (
+    <div className="contact wrap">
+      <Quote />
       <div>
-        <b>
-          +<span data-count="40">40</span>
-        </b>
-        Años de experiencia
-      </div>
-      <div>
-        <b>
-          <span data-count="3300">3.300</span> m²
-        </b>
-        Superficie de taller
-      </div>
-      <div>
-        <b>3</b>Puentes grúa
+        <address>
+          <a className="big" href={contact.tel}>
+            {contact.phone}
+          </a>
+          <a href={"mailto:" + contact.mail}>{contact.mail}</a>
+          <p>
+            {contact.street}
+            <br />
+            {contact.town}
+          </p>
+        </address>
+        <figure>
+          <Image
+            src="/fotos/fachada.webp"
+            alt="Fachada de Talleres Calderón con el rótulo azul y una furgoneta"
+            width={1280}
+            height={720}
+            unoptimized
+          />
+        </figure>
+        <a
+          className="map"
+          href={contact.route}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Image
+            src="/images/epila.svg"
+            alt="Plano del polígono Valdemuel"
+            fill
+            unoptimized
+          />
+          <span>
+            Cómo llegar <ArrowUpRight size={18} />
+          </span>
+        </a>
       </div>
     </div>
   );
 }
-function Story() {
-  return (
-    <section id="empresa" className="story pad">
-      <div>
-        <div className="tag">La empresa</div>
-        <h2>Un taller familiar con más de 40 años.</h2>
-        <p>{pages[1].text}</p>
-        <Link className="see" href="/empresa">
-          Conoce nuestra historia ↗
-        </Link>
-      </div>
-      <figure>
-        <Image
-          width={760}
-          height={504}
-          src={photo(42)}
-          unoptimized
-          alt="Dos miembros del equipo de Talleres Calderón junto a la plegadora"
-        />
-        <figcaption>El equipo, en el taller de Épila</figcaption>
-      </figure>
-      <Stats />
-    </section>
-  );
-}
-import { SiteMap } from "../ui";
-function Location() {
-  return (
-    <section id="ubicacion" className="location pad visit">
-      <div>
-        <div className="tag">Épila · Zaragoza</div>
-        <h2>El taller de Épila</h2>
-        <p>
-          Polígono Industrial Valdemuel
-          <br />
-          Av. Opel España, nave 5<br />
-          50290 Épila, Zaragoza
-        </p>
-        <a
-          className="btn"
-          href="https://www.google.com/maps/dir/?api=1&destination=41.59161176413265,-1.269798056773046"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Abrir ruta en Google Maps ↗
-        </a>
-      </div>
-      <SiteMap />
-    </section>
-  );
-}
-function Details({ p }: { p: Entry }) {
-  const index = projects.indexOf(p),
-    id = pages.indexOf(p);
-  const related = projects.filter(
-    (q) =>
-      q !== p && (p.category ? q.category === p.category : q.image === p.image),
-  );
-  return (
-    <>
-      {[1, -1].includes(id) && (
-        <section className="split">
-          <div>
-            {id === 1 && <Stats />}
-            {id === -1 && (
-              <div className="tag">
-                {p.category ? "Archivo de trabajos" : "Especialidad"}
-              </div>
-            )}
-            {p.source && (
-              <a className="more" href={p.source}>
-                Ver publicación original ↗
-              </a>
-            )}
-            {id !== 4 && (
-              <Link className="more" href="/medios-productivos">
-                Conocer el taller ↗
-              </Link>
-            )}
-            <CTA />
-          </div>
-          <div>
-            <Viewer key={p.slug} item={p} />
-          </div>
-        </section>
-      )}
-      {index >= 0 && (
-        <Link
-          className="more"
-          href={"/" + projects[(index + 1) % projects.length].slug}
-        >
-          Siguiente trabajo · {projects[(index + 1) % projects.length].title} →
-        </Link>
-      )}
-      {id === -1 && (
-        <section className="related">
-          <h2>
-            {related.length
-              ? "Trabajos relacionados"
-              : "Otros trabajos del taller"}
-          </h2>
-          <Cards
-            list={(related.length
-              ? related
-              : projects.filter((q) => q !== p)
-            ).slice(0, 3)}
-          />
-        </section>
-      )}
-
-      {id >= 10 && (
-        <address>
-          <div>
-            <Phone />
-            <strong>Teléfono</strong>
-            <a href="tel:+34976603870">{contact[0]}</a>
-          </div>
-          <div>
-            <Mail />
-            <strong>Correo electrónico</strong>
-            <a href={"mailto:" + contact[1]}>{contact[1]}</a>
-          </div>
-          <div>
-            <MapPin />
-            <strong>Dirección</strong>
-            <span>
-              Polígono Valdemuel, nave 5<br />
-              Av. Opel España, Épila
-            </span>
-          </div>
-        </address>
-      )}
-      {id === 9 && <Quote />}
-    </>
-  );
-}
 export default async function Page(props: Props) {
   const p = await find(props);
+  if (!p.slug)
+    return (
+      <main id="main">
+        <Home />
+      </main>
+    );
+  const heading: Record<string, string> = {
+    trabajos: "Trabajos realizados",
+    servicios: "Qué hacemos y cómo",
+    clientes: "Nuestros clientes",
+    empresa: "Una empresa familiar",
+    contacto: "Hablemos de tu proyecto",
+  };
+  const isPage = p.slug in heading;
   return (
-    <main id="main">
-      {!p.slug ? (
+    <main id="main" data-page={p.slug}>
+      <div className="title wrap">
+        <h1>{heading[p.slug] ?? p.title}</h1>
+        {p.slug !== "clientes" && <p>{p.text}</p>}
+      </div>
+      {p.slug === "trabajos" && (
         <>
-          <Hero />
-          <ClientBanner />
-          <Story />
-          <Studio />
-          <Selected />
-          <Workshop />
-          <Cinema />
+          <Gallery />
           <WorksMap />
         </>
-      ) : [2, 3, 4, 5, 6, 7, 8].includes(pages.indexOf(p)) ? (
-        <Feature slug={p.slug} />
-      ) : (
-        <>
-          {" "}
-          <div className="pad dark interior panorama">
-            <Image fill unoptimized alt="" src={photo(p.image)} priority />
-            <div className="tag">
-              <Link href="/">Inicio</Link> / {p.category || "Talleres Calderón"}
-            </div>
-            <h1>
-              <span>{p.title}</span>
-            </h1>
-            <p>{p.text}</p>
-          </div>
-          <div
-            className={
-              "pad detailBody " +
-              (p.slug === "contacto" || p.slug === "presupuesto"
-                ? "inquiry"
-                : "")
-            }
-          >
-            <Details p={p} />
-          </div>
-          {p.slug === "servicios/mecanizados" && <Cinema />}
-        </>
       )}
-      {(!p.slug || p.slug === "contacto") && <Location />}
-      {!["presupuesto", "contacto"].includes(p.slug) && (
-        <section className="pad call">
-          <h2>¿Qué necesitas fabricar?</h2>
-          <CTA />
-        </section>
-      )}
+      {p.slug === "servicios" && <ServiceViewer />}
+      {p.slug === "clientes" && <LogoWall />}
+      {p.slug === "empresa" && <Company />}
+      {p.slug === "contacto" && <Contact />}
+      {!isPage && <div className="legalEnd" />}
     </main>
   );
 }
