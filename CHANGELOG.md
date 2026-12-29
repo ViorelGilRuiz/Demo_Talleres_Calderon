@@ -21,3 +21,6 @@ Nueve modelos 3D interactivos explican el montaje de una nave, una unión atorni
 
 ## 5.1 · Más presencia
 Cabeceras interiores con fotografía real a gran tamaño, modelo de portada sobre fondo azul, servicios con su modelo 3D, sección de los hermanos a sangre, galería con un trabajo destacado, mapa y clientes ampliados. Movimiento suave al desplazarse, desactivado con movimiento reducido.
+
+## 5.2 · Pulido de la demo
+Al elegir un paso, el modelo 3D muestra cómo se monta. En equipos sin tarjeta gráfica aparece completo y quieto. Miniaturas más ligeras, icono propio, imagen para compartir el enlace, página de error nueva y póster propio en el vídeo de soldadura.

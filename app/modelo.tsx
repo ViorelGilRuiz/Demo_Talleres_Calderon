@@ -6,12 +6,17 @@ import { models, type ModelName } from "./pasos";
 import type { Scene3D } from "./modelos";
 
 type Engine = {
+  prepare: (name: ModelName) => Promise<void>;
   load: (name: ModelName) => void;
   go: (step: number) => void;
   run: (on: boolean) => void;
   rotate: (direction: number) => void;
   stop: () => void;
+  soft: boolean;
 };
+
+/** Cede el turno para que la página siga respondiendo entre tareas largas. */
+const breathe = () => new Promise((done) => setTimeout(done));
 
 async function start(
   canvas: HTMLCanvasElement,
@@ -26,23 +31,34 @@ async function start(
       import("three/examples/jsm/environments/RoomEnvironment.js"),
       import("./modelos"),
     ]);
-  if (!canvas.getContext("webgl2", { antialias: true, alpha: true }))
-    throw Error("WebGL2");
+  const context = canvas.getContext("webgl2", { antialias: true, alpha: true });
+  if (!context) throw Error("WebGL2");
+  // Sin tarjeta gráfica el modelo se muestra completo y quieto, sin sombras
+  const info = context.getExtension("WEBGL_debug_renderer_info");
+  const soft = /swiftshader|llvmpipe|software|basic render/i.test(
+    String(
+      context.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? context.RENDERER),
+    ),
+  );
+  still ||= soft;
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   let ratio = Math.min(devicePixelRatio, canvas.clientWidth < 600 ? 1.5 : 2),
     pace = 16,
     shown = 0;
+  if (soft) ratio = 0.8;
   gl.setPixelRatio(ratio);
   gl.toneMapping = T.ACESFilmicToneMapping;
   gl.toneMappingExposure = 1.05;
-  gl.shadowMap.enabled = true;
+  gl.shadowMap.enabled = !soft;
   gl.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(30, 1, 0.1, 300);
+  await breathe();
   const pmrem = new T.PMREMGenerator(gl);
   const room = new RoomEnvironment();
   const env = pmrem.fromScene(room, 0.04);
   room.dispose();
+  await breathe();
   scene.environment = env.texture;
   scene.environmentIntensity = 0.75;
   const sun = new T.DirectionalLight(0xffffff, 2.3);
@@ -78,6 +94,8 @@ async function start(
     hold = 0,
     auto = !still,
     on = false,
+    quiet = true, // hasta compilar los materiales no se dibuja
+    once = false, // reproduce solo el paso elegido
     frame = 0,
     last = 0;
   const fit = () => {
@@ -91,6 +109,7 @@ async function start(
     draw();
   };
   const draw = () => {
+    if (quiet) return;
     model?.update(p, performance.now() / 1000);
     gl.render(scene, camera);
   };
@@ -98,7 +117,7 @@ async function start(
     if (!on && model) draw();
   });
   const loop = (now: number) => {
-    if (!on) return;
+    if (!on && !once) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const target = step + 1;
@@ -126,9 +145,11 @@ async function start(
         fit();
       }
     }
-    frame = requestAnimationFrame(loop);
+    if (once && p >= target) once = false;
+    if (on || once) frame = requestAnimationFrame(loop);
   };
   const engine: Engine = {
+    soft,
     load(next) {
       if (model) {
         scene.remove(model.group);
@@ -174,6 +195,14 @@ async function start(
       controls.update();
       fit();
     },
+    async prepare(first) {
+      engine.load(first);
+      await breathe();
+      await gl.compileAsync(scene, camera);
+      await breathe();
+      quiet = false;
+      draw();
+    },
     rotate(direction) {
       controls.autoRotate = false;
       camera.position
@@ -187,13 +216,18 @@ async function start(
       auto = false;
       hold = 0;
       step = next;
-      p = next + 1;
       onStep(next);
-      if (!on || still) draw();
+      p = still ? next + 1 : next;
+      if (still) return draw();
+      once = true;
+      last = performance.now();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(loop);
     },
     run(value) {
       if (value === on) return;
       on = value;
+      once = false;
       controls.enableDamping = value;
       controls.autoRotate = value && !still;
       if (value) auto = true;
@@ -202,7 +236,7 @@ async function start(
       else cancelAnimationFrame(frame);
     },
     stop() {
-      on = false;
+      on = once = false;
       cancelAnimationFrame(frame);
       size.disconnect();
       controls.dispose();
@@ -260,10 +294,14 @@ export function Model({ name }: { name: ModelName }) {
       if (visible.current && !starting) {
         starting = true;
         start(el, mq.matches, setStep)
-          .then((made) => {
+          .then(async (made) => {
+            if (gone) return made.stop();
+            const first = wanted.current;
+            await made.prepare(first);
             if (gone) return made.stop();
             engine.current = made;
-            made.load(wanted.current);
+            if (made.soft) paused.current = true;
+            if (wanted.current !== first) made.load(wanted.current);
             if (pending.current !== null) made.go(pending.current);
             setReady(true);
             sync();

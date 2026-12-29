@@ -291,7 +291,7 @@ export function ServiceViewer() {
             }}
           >
             <Image
-              src={`/modelos/${s.id}.webp`}
+              src={`/modelos/mini/${s.id}.webp`}
               alt=""
               width={96}
               height={64}

@@ -36,7 +36,7 @@ export async function generateMetadata(props: Props) {
     openGraph: {
       title,
       description: p.text,
-      images: ["/fotos/atardecer.webp"],
+      images: [{ url: "/images/compartir.jpg", width: 1200, height: 630 }],
     },
   };
 }
@@ -97,16 +97,16 @@ function Home() {
       </section>
       <section className="index">
         <div className="wrap">
-          <h2>¿Qué necesitas fabricar?</h2>
+          <h2>Nuestros servicios</h2>
           <ul>
             {services.map((s) => (
               <li key={s.id}>
                 <Link href={"/servicios#" + s.id}>
                   <Image
-                    src={`/modelos/${s.id}.webp`}
+                    src={`/modelos/mini/${s.id}.webp`}
                     alt=""
-                    width={1280}
-                    height={853}
+                    width={640}
+                    height={427}
                     unoptimized
                   />
                   <span>

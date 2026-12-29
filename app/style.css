@@ -1848,3 +1848,46 @@ main[data-page="clientes"] {
     aspect-ratio: 1.5;
   }
 }
+
+/* Página no encontrada */
+.lost {
+  background: radial-gradient(
+    ellipse 60% 80% at 72% 50%,
+    #3b83b8,
+    #14497b 50%,
+    var(--ink) 100%
+  );
+  color: white;
+}
+.lost .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 620px;
+  padding-block: 60px;
+}
+.lost h1 {
+  color: white;
+}
+.lost p {
+  margin: 22px 0 30px;
+  max-width: 30em;
+}
+.lost img {
+  width: 100%;
+  height: auto;
+}
+.quote .btn {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .lost .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner::after {
+    display: none;
+  }
+}

@@ -177,8 +177,7 @@ test("Contacto prepara el correo y las direcciones antiguas funcionan", async ({
     sent.filter(
       (u) =>
         !u.startsWith("mailto:" + contact.mail) &&
-        !u.includes("localhost") &&
-        !u.includes("127.0.0.1"),
+        new URL(u).origin !== new URL(page.url()).origin,
     ),
   ).toEqual([]);
   for (const [from, to] of [
@@ -189,4 +188,31 @@ test("Contacto prepara el correo y las direcciones antiguas funcionan", async ({
     await page.goto(from);
     expect(new URL(page.url()).pathname).toBe(to);
   }
+});
+test("Al elegir un paso, el modelo lo monta y se detiene", async ({ page }) => {
+  await page.goto("/servicios");
+  await expect(page.locator(".model")).toHaveAttribute("data-ready", "true", {
+    timeout: 20000,
+  });
+  const look = async () =>
+    createHash("sha1")
+      .update(await page.locator(".stage").screenshot())
+      .digest("hex");
+  await page.locator(".steps button").nth(2).click();
+  const start = await look();
+  await page.waitForTimeout(4000);
+  const end = await look();
+  expect(end).not.toBe(start);
+  await page.waitForTimeout(600);
+  expect(await look()).toBe(end);
+  await expect(page.locator(".steps button").nth(2)).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+test("La página de error y el icono están en su sitio", async ({ page }) => {
+  expect((await page.goto("/no-existe"))?.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText("Aquí falta una pieza");
+  const icon = await page.locator('link[rel="icon"]').getAttribute("href");
+  expect((await page.request.get(icon!)).status()).toBe(200);
 });
