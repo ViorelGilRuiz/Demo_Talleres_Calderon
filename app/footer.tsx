@@ -34,9 +34,9 @@ export function Footer() {
       <div className="wrap">
         <div className="endLead">
           <div>
-            <h2>¿Qué necesitas fabricar?</h2>
-            <Link href="/contacto" className="endButton">
-              Cuéntanos tu proyecto <ArrowUpRight size={20} />
+            <h2>¿Tienes un proyecto en mente?</h2>
+            <Link href="/contacto#presupuesto" className="endButton">
+              Pedir presupuesto <ArrowUpRight size={20} />
             </Link>
           </div>
           <Drawing />
@@ -80,6 +80,7 @@ export function Footer() {
             </a>
           </address>
           <nav aria-label="Pie de página">
+            <Link href="/">Inicio</Link>
             {pages.slice(1).map((p) => (
               <Link key={p.slug} href={"/" + p.slug}>
                 {p.title}

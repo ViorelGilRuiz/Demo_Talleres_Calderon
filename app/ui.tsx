@@ -215,7 +215,7 @@ export function LogoBanner() {
       <h2>
         <Link href="/clientes">Clientes que confían en nosotros</Link>
       </h2>
-      <div className="banner">
+      <div className="banner" data-stopped={stopped}>
         <div className="belt" data-stopped={stopped}>
           {[0, 1].map((half) => (
             <ul key={half} aria-hidden={half > 0 || undefined}>
@@ -228,12 +228,12 @@ export function LogoBanner() {
           ))}
         </div>
         <button
-          className="round"
+          type="button"
+          className="motionToggle"
           aria-label={stopped ? "Mover logotipos" : "Detener logotipos"}
+          title={stopped ? "Reanudar movimiento" : "Detener movimiento"}
           onClick={() => stop(!stopped)}
-        >
-          {stopped ? <Play size={15} /> : <Pause size={15} />}
-        </button>
+        />
       </div>
     </section>
   );
@@ -258,12 +258,12 @@ export function LogoWall() {
         </div>
       ))}
       <button
-        className="round"
+        type="button"
+        className="motionToggle"
         aria-label={stopped ? "Mover logotipos" : "Detener logotipos"}
+        title={stopped ? "Reanudar movimiento" : "Detener movimiento"}
         onClick={() => stop(!stopped)}
-      >
-        {stopped ? <Play size={17} /> : <Pause size={17} />}
-      </button>
+      />
     </div>
   );
 }
@@ -463,7 +463,13 @@ export function Quote() {
   const [copied, copy] = useState(false);
   return (
     <form
+      id="presupuesto"
       className="quote"
+      onChange={() => {
+        keep("");
+        set("");
+        copy(false);
+      }}
       onInvalid={() => set("Revisa los campos marcados antes de continuar.")}
       onSubmit={(e) => {
         e.preventDefault();
@@ -476,10 +482,11 @@ export function Quote() {
         copy(false);
         location.href = `mailto:${contact.mail}?subject=${encodeURIComponent("Presupuesto · " + data.get("Servicio"))}&body=${encodeURIComponent(body)}`;
         set(
-          `Hemos preparado el mensaje en tu correo. Adjunta tus planos o fotos y envíalo. Si no se abre, escribe a ${contact.mail} o llama al ${contact.phone}.`,
+          `Hemos preparado el mensaje. Revisa y envía el correo desde tu aplicación. Si no se abre, copia el mensaje y escríbenos a ${contact.mail}.`,
         );
       }}
     >
+      <h2 className="wide requestHeading">Solicita un presupuesto</h2>
       <label>
         Nombre
         <input
@@ -497,8 +504,9 @@ export function Quote() {
           type="tel"
           autoComplete="tel"
           required
-          pattern="[+0-9 ]{9,20}"
-          title="Escribe un teléfono de al menos nueve cifras"
+          pattern="[+]?(?: *[0-9]){9,15} *"
+          maxLength={24}
+          title="Escribe de 9 a 15 cifras, con espacios y prefijo internacional opcionales"
         />
       </label>
       <label className="wide">
@@ -526,44 +534,62 @@ export function Quote() {
           <input
             type="checkbox"
             name="Privacidad"
-            value="He leído y acepto la política de privacidad"
+            value="He leído la política de privacidad y solicito un presupuesto"
+            aria-describedby="proteccion"
             required
           />
           <span>
-            He leído y acepto la{" "}
-            <a href="/privacidad" target="_blank">
+            He leído la{" "}
+            <a href="/privacidad" target="_blank" rel="noopener noreferrer">
               política de privacidad
-            </a>
+            </a>{" "}
+            y acepto que se usen mis datos para atender esta solicitud.
           </span>
         </label>
-        <p>
-          <b>Protección de datos.</b> Responsable: {company} Finalidad:
-          responder a tu consulta y preparar el presupuesto. No cedemos tus
-          datos a terceros, salvo obligación legal. Puedes acceder a ellos,
-          rectificarlos, suprimirlos y ejercer el resto de tus derechos en{" "}
-          {contact.mail}.
+        <p id="proteccion">
+          <b>Protección de datos · RGPD y LOPDGDD</b>
+          {company} usará tus datos para responder y preparar el presupuesto que
+          solicitas. El mensaje se tramita a través de proveedores de correo.
+          Puedes ejercer tus derechos de acceso, rectificación y supresión,
+          entre otros, en <a href={"mailto:" + contact.mail}>{contact.mail}</a>.
         </p>
       </div>
       <button className="btn">Preparar correo</button>
       <p role="status">
         {msg ||
-          "Se abrirá tu correo con el mensaje escrito para que añadas planos o fotos."}
+          "Podrás adjuntar planos o fotos. Tus datos solo llegan al taller cuando envías el correo."}
       </p>
       {draft && (
-        <button
-          type="button"
-          className="more"
-          onClick={() =>
-            navigator.clipboard.writeText(draft).then(
-              () => copy(true),
-              () => {},
-            )
-          }
-        >
-          {copied
-            ? "Mensaje copiado"
-            : "¿No se abre el correo? Copia el mensaje"}
-        </button>
+        <>
+          <button
+            type="button"
+            className="more"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(draft);
+                copy(true);
+              } catch {
+                set(
+                  "El navegador no permite copiar. Selecciona el mensaje que aparece debajo y cópialo manualmente.",
+                );
+              }
+            }}
+          >
+            {copied
+              ? "Mensaje copiado"
+              : "¿No se abre el correo? Copia el mensaje"}
+          </button>
+          {msg.startsWith("El navegador") && (
+            <textarea
+              className="wide"
+              aria-label="Mensaje preparado"
+              readOnly
+              value={draft}
+              rows={6}
+              onFocus={(e) => e.target.select()}
+            />
+          )}
+        </>
       )}
     </form>
   );

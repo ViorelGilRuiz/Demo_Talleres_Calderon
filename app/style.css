@@ -377,7 +377,7 @@ header nav a:is(:hover, [aria-current]) {
   width: max-content;
   animation: belt 60s linear infinite;
 }
-.belt:hover,
+
 .belt[data-stopped="true"] {
   animation-play-state: paused;
 }
@@ -395,21 +395,6 @@ header nav a:is(:hover, [aria-current]) {
   to {
     transform: translateX(-50%);
   }
-}
-.banner::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: calc(var(--edge) + 130px);
-  background: linear-gradient(90deg, #fff0, white 62px);
-}
-.banner .round {
-  position: absolute;
-  z-index: 1;
-  right: var(--edge);
-  background: white;
-  color: var(--ink);
-  border-color: var(--rule);
 }
 .logo {
   width: calc(var(--k) * var(--mark, clamp(70px, 6vw, 92px)));
@@ -1196,7 +1181,7 @@ footer a:not(.btn, .big):hover {
     width: 100%;
   }
   .belt ul + ul,
-  .banner .round {
+  .banner .motionToggle {
     display: none;
   }
 }
@@ -1213,9 +1198,6 @@ main[data-page="contacto"] + footer .ask {
   }
   .actions .btn {
     padding-inline: 20px;
-  }
-  .banner::after {
-    width: calc(var(--edge) + 90px);
   }
 }
 
@@ -1827,9 +1809,6 @@ main[data-page="clientes"] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .banner::after {
-    display: none;
-  }
 }
 
 /* Clientes */
@@ -1856,7 +1835,7 @@ main[data-page="clientes"] .cover h1 {
   display: grid;
   gap: 14px;
   overflow: hidden;
-  padding-block: 12px clamp(80px, 7vw, 110px);
+  padding-block: 12px 36px;
   margin-bottom: clamp(20px, 3vw, 50px);
 }
 .lane {
@@ -1873,7 +1852,7 @@ main[data-page="clientes"] .cover h1 {
     transform: translateX(-25%);
   }
 }
-.wall:has(li:hover) .lane,
+
 .wall[data-stopped="true"] .lane {
   animation-play-state: paused;
 }
@@ -1918,23 +1897,13 @@ main[data-page="clientes"] .cover h1 {
   transform: none;
 }
 .lane .logo {
+  object-fit: contain;
+  max-height: 70%;
   max-width: 74%;
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .lane li:hover .logo {
   transform: scale(1.12);
-}
-.wall > .round {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  translate: -50% 0;
-  background: white;
-  color: var(--ink);
-}
-.wall > .round:hover {
-  background: var(--ink);
-  color: white;
 }
 @media (prefers-reduced-motion: reduce) {
   .wall {
@@ -1948,10 +1917,12 @@ main[data-page="clientes"] .cover h1 {
     gap: 14px;
   }
   .lane li {
+    width: clamp(128px, 38vw, 265px);
+    height: clamp(100px, 20vw, 160px);
     margin: 0;
   }
   .lane ul + ul,
-  .wall > .round {
+  .wall > .motionToggle {
     display: none;
   }
 }
@@ -2197,5 +2168,139 @@ main[data-page="empresa"] .floor {
   .films figcaption {
     font-size: 28px;
     padding: 50px 16px 14px;
+  }
+}
+
+.quote .consent b {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.quote .consent {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+.quote .consent a {
+  color: #07558a;
+}
+.quote .consent label {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.quote .consent input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.quote .more {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+}
+.quote .consent input {
+  cursor: pointer;
+}
+
+.banner,
+.wall {
+  width: 100%;
+  isolation: isolate;
+}
+.motionToggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+.motionToggle:focus-visible {
+  outline-offset: -4px;
+}
+.motionToggle:focus-visible::after {
+  content: attr(title);
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.banner .logo {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+.requestHeading {
+  font: 700 clamp(32px, 3vw, 48px)/1.06 var(--display);
+  color: var(--ink);
+}
+#presupuesto {
+  scroll-margin-top: 24px;
+}
+.contact .directLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.directLine svg,
+.stageLink svg {
+  flex: none;
+  color: var(--blue);
+}
+.contact .big {
+  font-size: clamp(44px, 5.3vw, 84px);
+}
+.contact address {
+  gap: 14px;
+}
+.stageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 700;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.stageLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.stages li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.stages li > div {
+  width: 100%;
+}
+.stages p {
+  flex: 1;
+}
+@media (min-width: 961px) {
+  .contact > div {
+    position: sticky;
+    top: calc(var(--head) + 22px);
+    align-self: start;
+  }
+}
+@media (max-height: 820px) {
+  .contact > div {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .contact .big {
+    font-size: clamp(38px, 11vw, 52px);
   }
 }

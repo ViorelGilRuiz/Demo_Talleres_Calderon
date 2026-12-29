@@ -362,3 +362,77 @@ main[data-page="contacto"] + footer .endLead {
     transition: none;
   }
 }
+
+.expandView,
+.dialogHead button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: white;
+  color: var(--blue);
+}
+.expandView {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  top: 12px;
+  box-shadow: 0 2px 12px #041a3320;
+}
+.expandView:hover,
+.dialogHead button:hover {
+  background: var(--pale);
+}
+.locationDialog {
+  width: min(94vw, 1080px);
+  max-width: 94vw;
+  max-height: 94svh;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+}
+.locationDialog::backdrop {
+  background: #041a33df;
+}
+.dialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  font: 700 29px var(--display);
+}
+.dialogAddress {
+  padding: 14px 18px;
+  font-size: 15px;
+}
+.arrivalView.expanded {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 12/7;
+  max-height: 58svh;
+}
+.expanded > img {
+  object-fit: contain;
+}
+.dialogRoute {
+  border-radius: 0;
+}
+.endLead h2 {
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.endGrid nav a {
+  position: relative;
+}
+@media (max-width: 520px) {
+  .arrivalView.expanded {
+    aspect-ratio: 1/1;
+  }
+  .expanded > img[src$=".svg"] {
+    object-fit: cover;
+  }
+  .dialogAddress {
+    font-size: 14px;
+  }
+}

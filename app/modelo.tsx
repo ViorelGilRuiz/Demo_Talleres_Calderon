@@ -96,6 +96,7 @@ async function start(
     on = false,
     quiet = true, // hasta compilar los materiales no se dibuja
     once = false, // reproduce solo el paso elegido
+    startedAt = 0,
     frame = 0,
     last = 0;
   const fit = () => {
@@ -122,7 +123,9 @@ async function start(
     last = now;
     const target = step + 1;
     const before = p;
-    if (p < target) p = Math.min(target, p + dt * 0.55);
+    // El paso manual dura lo mismo aunque el dispositivo dibuje pocos fotogramas.
+    if (once) p = step + Math.min(1, Math.max(0, now - startedAt) / 1800);
+    else if (p < target) p = Math.min(target, p + dt * 0.55);
     else if (
       auto &&
       (hold += dt) > (step === models[name].steps.length - 1 ? 4 : 1.1)
@@ -155,6 +158,7 @@ async function start(
         scene.remove(model.group);
         model.dispose();
       }
+      once = false;
       name = next;
       model = build(next);
       scene.add(model.group);
@@ -220,7 +224,7 @@ async function start(
       p = still ? next + 1 : next;
       if (still) return draw();
       once = true;
-      last = performance.now();
+      startedAt = last = performance.now();
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(loop);
     },

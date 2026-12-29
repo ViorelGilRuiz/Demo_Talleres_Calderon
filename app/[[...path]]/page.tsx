@@ -2,7 +2,7 @@ import { Location } from "../location";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { Phone, Mail, ArrowUpRight } from "lucide-react";
 import { all, contact, services } from "../data";
 import { WorksMap } from "../mapa";
 import {
@@ -148,21 +148,21 @@ const stages = [
   [
     "diseno",
     "Diseñamos",
-    "Partimos de tu croquis y tus medidas para dibujar el plano.",
+    "Revisamos tu croquis, las medidas y los puntos de unión antes de dibujar el plano.",
     "Diseño de una escalera en el ordenador de la oficina",
     "38% 50%",
   ],
   [
     "radial",
     "Fabricamos",
-    "Damos forma a cada pieza en nuestra propia nave.",
+    "Cortamos, plegamos y soldamos los perfiles en la nave de Épila.",
     "Un operario repasa una pieza con la radial entre chispas",
     "52% 50%",
   ],
   [
     "cercha",
     "Montamos",
-    "Llevamos la estructura a la obra y la dejamos en pie.",
+    "En obra, colocamos los pilares y unimos las cerchas que sostienen la cubierta.",
     "Montaje de una cercha con grúa y plataforma elevadora",
     "42% 50%",
   ],
@@ -180,11 +180,11 @@ function Company() {
           priority
         />
         <div>
-          <h2>El oficio se aprende en casa</h2>
+          <h2>Una empresa familiar desde los años 80</h2>
           <p>
-            La familia Calderón empezó a trabajar el metal en Épila a principios
-            de los años 80. Hoy los hermanos continúan ese oficio, desde el
-            plano hasta el montaje.
+            En Épila, los hermanos Calderón continúan el oficio familiar. El
+            equipo que estudia tu proyecto trabaja junto a quienes fabrican y
+            montan cada pieza.
           </p>
           <Figures>
             <div>
@@ -211,6 +211,23 @@ function Company() {
               </div>
               <h3>{title}</h3>
               <p>{text}</p>
+              <Link
+                className="stageLink"
+                href={
+                  file === "diseno"
+                    ? "/contacto#presupuesto"
+                    : file === "radial"
+                      ? "/servicios"
+                      : "/trabajos"
+                }
+              >
+                {file === "diseno"
+                  ? "Consultar mi proyecto"
+                  : file === "radial"
+                    ? "Explorar procesos en 3D"
+                    : "Ver trabajos realizados"}
+                <ArrowUpRight size={17} />
+              </Link>
             </li>
           ))}
         </ol>
@@ -243,10 +260,14 @@ function Contact() {
       <Quote />
       <div>
         <address>
-          <a className="big" href={contact.tel}>
+          <a className="big directLine" href={contact.tel}>
+            <Phone size={23} />
             {contact.phone}
           </a>
-          <a href={"mailto:" + contact.mail}>{contact.mail}</a>
+          <a className="directLine" href={"mailto:" + contact.mail}>
+            <Mail size={21} />
+            {contact.mail}
+          </a>
         </address>
         <Location />
       </div>

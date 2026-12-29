@@ -2,6 +2,8 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import {
+  Maximize2,
+  X,
   Map,
   Camera,
   Navigation,
@@ -16,6 +18,7 @@ export function Location() {
   const [front, show] = useState(false),
     [level, zoom] = useState(1),
     [status, message] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
   const address = useRef<HTMLSpanElement>(null);
   async function copy() {
     try {
@@ -47,6 +50,13 @@ export function Location() {
         </button>
       </div>
       <div className="arrivalView">
+        <button
+          className="expandView"
+          aria-label={front ? "Ampliar fachada" : "Ampliar plano"}
+          onClick={() => dialog.current?.showModal()}
+        >
+          <Maximize2 size={18} />
+        </button>
         {front ? (
           <Image
             src="/fotos/fachada.webp"
@@ -99,6 +109,72 @@ export function Location() {
           </>
         )}
       </div>
+      <dialog
+        ref={dialog}
+        className="locationDialog"
+        aria-label={
+          front
+            ? "Fachada de Talleres Calderón"
+            : "Ubicación de Talleres Calderón"
+        }
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="dialogHead">
+          <strong>{front ? "Fachada" : "Cómo llegar"}</strong>
+          <button
+            aria-label="Cerrar vista ampliada"
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <div className="arrivalView expanded">
+          <Image
+            fill
+            unoptimized
+            src={front ? "/fotos/fachada.webp" : "/images/epila.svg"}
+            alt={
+              front
+                ? "Fachada con el rótulo de Talleres Calderón"
+                : "Plano del polígono Valdemuel"
+            }
+          />
+          {!front && (
+            <>
+              <a
+                className="arrivalPin dialogPin"
+                href={contact.route}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nave 5
+              </a>
+              <a
+                className="attribution"
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                © OpenStreetMap contributors
+              </a>
+            </>
+          )}
+        </div>
+        <div className="dialogAddress">
+          {contact.street} · {contact.town}
+        </div>
+        <a
+          className="arrivalRoute dialogRoute"
+          href={contact.route}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Navigation size={19} />
+          Cómo llegar con Google Maps
+        </a>
+      </dialog>
       <div className="arrivalInfo">
         <span ref={address}>
           {contact.street}

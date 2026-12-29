@@ -66,7 +66,7 @@ export const legal: Legal[] = [
       ],
       [
         "Qué datos y para qué",
-        "Tu nombre, teléfono, correo y lo que nos cuentes del proyecto. Los usamos solo para responder a tu consulta y preparar el presupuesto.",
+        "Tu nombre, teléfono, correo y los detalles del proyecto que incluyas en el mensaje. Los usamos solo para responder a tu consulta y preparar el presupuesto.",
       ],
       [
         "Cómo funciona el formulario",
@@ -74,11 +74,11 @@ export const legal: Legal[] = [
       ],
       [
         "Legitimación",
-        "Tu consentimiento al aceptar esta política y enviar el mensaje, y la preparación del presupuesto que nos solicitas. Puedes retirar el consentimiento cuando quieras.",
+        "Para preparar el presupuesto que solicitas aplicamos medidas precontractuales a petición tuya (artículo 6.1.b del RGPD). La casilla confirma la lectura de la información y no autoriza el envío de publicidad.",
       ],
       [
         "Conservación y destinatarios",
-        "Conservamos los datos el tiempo necesario para atender tu solicitud y cumplir las obligaciones legales. No los cedemos a terceros, salvo obligación legal.",
+        "Conservamos los datos el tiempo necesario para atender tu solicitud y cumplir las obligaciones legales. Los proveedores de correo pueden tratar el mensaje para entregarlo. También podremos comunicar datos cuando lo exija la ley.",
       ],
       [
         "Tus derechos",
