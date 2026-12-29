@@ -79,6 +79,10 @@ test("Los nueve modelos 3D se dibujan y cambian de paso", async ({ page }) => {
   const bad = errors(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   const drawn = async () => {
+    await page.locator(".stage").scrollIntoViewIfNeeded();
+    await expect(page.locator(".model")).toHaveAttribute("data-still", "true", {
+      timeout: 15000,
+    });
     const shot = await page.locator(".stage").screenshot();
     return createHash("sha1").update(shot).digest("hex");
   };
@@ -218,7 +222,9 @@ test("Al elegir un paso, el modelo lo monta y se detiene", async ({ page }) => {
       .digest("hex");
   await page.locator(".steps button").nth(2).click();
   const start = await look();
-  await page.waitForTimeout(4000);
+  await expect(page.locator(".model")).toHaveAttribute("data-still", "true", {
+    timeout: 15000,
+  });
   const end = await look();
   expect(end).not.toBe(start);
   await page.waitForTimeout(600);

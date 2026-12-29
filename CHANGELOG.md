@@ -31,3 +31,6 @@ El formulario informa del tratamiento de datos y exige aceptar la política de p
 ## 5.4 · Empresa
 Página de Empresa nueva: historia de la familia, tres fases con fotografías propias, vista general de la nave y vídeos en mosaico. El contenido aprovecha mejor las pantallas muy anchas.
 «Cómo llegar» abre la ruta a la ficha de Talleres Calderón en Google Maps; el plano propio se centra en el mismo punto.
+
+## 6.0 · Modelos 3D de taller
+Los nueve modelos se han reconstruido desde cero a escala real, con perfiles, placas, tornillería y soldaduras propias de cada unión, materiales físicos y luz de estudio. Nuevo visor a todo el ancho: vista realista, técnica y explosionada, puntos de vista, acercar, pantalla completa, montar, desmontar y elegir fase. Las piezas señaladas explican para qué sirven. La cámara ya no gira sola y respeta la posición elegida. Imágenes fijas renovadas y pruebas propias del visor.

@@ -5,23 +5,31 @@ export const models = {
     steps: [
       [
         "Anclajes",
-        "Nivelamos las placas base sobre la cimentación. De ellas depende que toda la nave quede a plomo.",
+        "Los pernos quedan fijos en la cimentación. De su nivel depende que toda la nave quede a plomo.",
       ],
       [
         "Pilares",
-        "Llegan cortados y taladrados del taller. La grúa los coloca y se atornillan a los anclajes.",
+        "Llegan del taller cortados y con la placa soldada. Se colocan sobre los pernos y se aprietan las tuercas.",
       ],
       [
         "Cerchas",
-        "Unen los pilares y salvan toda la luz de la nave sin apoyos intermedios.",
+        "Se unen en la cumbrera y se atornillan a los pilares. Salvan todo el ancho sin apoyos intermedios.",
       ],
       [
-        "Correas y arriostrado",
-        "Atan los pórticos entre sí y dan rigidez frente al viento.",
+        "Correas",
+        "Perfiles ligeros que atan los pórticos y reciben la chapa de la cubierta y de la fachada.",
       ],
       [
-        "Cubierta y fachada",
-        "Cerramos con chapa y rematamos las esquinas y los encuentros.",
+        "Arriostrado",
+        "Tirantes en cruz que dan rigidez a la nave frente al viento.",
+      ],
+      [
+        "Cubierta",
+        "La chapa se fija a las correas. Las placas translúcidas dejan pasar la luz.",
+      ],
+      [
+        "Fachada",
+        "Se cierra el perímetro y se rematan las esquinas, los canalones y las bajantes.",
       ],
     ],
   },
@@ -35,7 +43,11 @@ export const models = {
       ["Viga", "Lleva una placa en el extremo con los taladros ya hechos."],
       [
         "Tornillos",
-        "En obra solo queda encajar la viga, colocar los tornillos y apretar.",
+        "Entran a la vez por la placa y por el ala del pilar. Los taladros tienen que coincidir.",
+      ],
+      [
+        "Apriete",
+        "Las tuercas se aprietan por el otro lado y la viga queda unida al pilar.",
       ],
     ],
   },
@@ -47,11 +59,15 @@ export const models = {
         "Una sola línea de apoyo deja libre todo el espacio de paso.",
       ],
       [
-        "Vigas en voladizo",
-        "Se estrechan hacia la punta, donde soportan menos esfuerzo.",
+        "Vigas",
+        "Salen en voladizo y se estrechan hacia la punta, donde soportan menos esfuerzo.",
       ],
       ["Correas", "Reparten el peso de la cubierta entre las vigas."],
       ["Cubierta", "La chapa vierte el agua hacia el canalón trasero."],
+      [
+        "Remates",
+        "Las piezas plegadas cierran los bordes. El canalón y las bajantes recogen el agua.",
+      ],
     ],
   },
   escalera: {
@@ -81,7 +97,7 @@ export const models = {
       ],
       ["Refuerzos", "Los nervios exteriores evitan que la chapa se deforme."],
       [
-        "Gancho y ruedas",
+        "Gancho y rodillos",
         "Permiten que el camión lo cargue, lo descargue y lo mueva.",
       ],
     ],
