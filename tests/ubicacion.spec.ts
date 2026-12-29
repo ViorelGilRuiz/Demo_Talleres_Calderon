@@ -1,0 +1,32 @@
+﻿import { test, expect } from "@playwright/test";
+test.use({
+  baseURL: process.env.BASE_URL || "http://localhost:3410",
+  reducedMotion: "reduce",
+});
+test("El pie enlaza al plano, a la fachada y a la misma ruta", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/clientes");
+  await page.locator('footer a[href="/contacto#ubicacion"]').click();
+  await expect(page.locator("#ubicacion")).toBeInViewport();
+  const route = await page.locator(".endRoute").getAttribute("href");
+  expect(route).toContain("destination=41.591");
+  await expect(page.locator(".arrivalRoute")).toHaveAttribute("href", route!);
+  await expect(page.locator(".arrivalPin")).toHaveAttribute("href", route!);
+  const plus = page.getByLabel("Acercar plano");
+  await plus.click();
+  await plus.click();
+  await expect(plus).toBeDisabled();
+  await page.getByLabel("Alejar plano").click();
+  await expect(plus).toBeEnabled();
+  await page.getByRole("button", { name: "Fachada" }).click();
+  await expect(page.locator(".arrivalView img")).toHaveAttribute(
+    "src",
+    "/fotos/fachada.webp",
+  );
+  await page.getByRole("button", { name: "Plano", exact: true }).click();
+  await expect(page.locator(".arrivalPin")).toBeVisible();
+  await page.getByLabel("Volver arriba").click();
+  await expect(page.locator("h1")).toBeInViewport();
+});

@@ -1,0 +1,364 @@
+﻿.metalEnd {
+  background: var(--deep);
+  color: #d7e5f1;
+  border-top: 4px solid var(--blue);
+}
+.endLead,
+.endBase,
+.endBase div,
+.endGrid a,
+.arrivalTabs,
+.arrivalTabs button,
+.arrivalInfo,
+.arrivalRoute,
+.endButton {
+  display: flex;
+  align-items: center;
+}
+.endLead,
+.endBase,
+.arrivalInfo {
+  justify-content: space-between;
+}
+.endLead {
+  gap: 4vw;
+  padding: clamp(34px, 4vw, 70px) 0;
+}
+.endLead h2 {
+  color: white;
+  font: 700 clamp(46px, 4.7vw, 80px)/1 var(--display);
+  margin-bottom: 26px;
+  letter-spacing: -0.02em;
+}
+.endButton,
+.arrivalRoute {
+  gap: 14px;
+  font-weight: 700;
+  width: fit-content;
+  padding: 14px 22px;
+  min-height: 50px;
+  border-radius: 4px;
+}
+.endButton {
+  background: white;
+  color: var(--ink);
+}
+.portalDrawing {
+  width: 41%;
+  color: #70bef0;
+  opacity: 0.72;
+  background-image:
+    linear-gradient(#7fd0f710 1px, transparent 1px),
+    linear-gradient(90deg, #7fd0f710 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+main[data-page="contacto"] + footer .endLead {
+  display: none;
+}
+.endGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 1.1fr auto 46px;
+  gap: 3vw;
+  padding-block: 48px;
+  align-items: start;
+  border-block: 1px solid #ffffff36;
+  font-size: 15px;
+}
+.endGrid a {
+  gap: 10px;
+  min-height: 36px;
+}
+.endGrid address > a:first-child:not(.endTel) {
+  align-items: flex-start;
+}
+.endGrid address > a:first-child:not(.endTel) svg {
+  margin-top: 3px;
+}
+.endGrid svg {
+  color: var(--sky);
+  flex: none;
+}
+.endBrand img {
+  height: auto;
+  width: min(100%, 290px);
+}
+.endGrid .endTel {
+  font: 700 clamp(30px, 2.4vw, 40px)/1 var(--display);
+  color: white;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.endRoute {
+  color: var(--sky);
+  font-weight: 700;
+  margin-left: 30px;
+}
+.endGrid nav {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 24px;
+}
+.endUp {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #7fd0f780;
+  justify-content: center;
+  border-radius: 50%;
+}
+.endBase {
+  padding: 22px 0;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #b8cce0;
+}
+.endBase div {
+  gap: 8px 20px;
+  flex-wrap: wrap;
+}
+.endBase a {
+  padding: 7px 0;
+}
+.metalEnd a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.metalEnd .endButton:hover,
+.endUp:hover {
+  color: var(--deep);
+  background: var(--sky);
+  text-decoration: none;
+}
+.endUp:hover svg {
+  color: var(--deep);
+}
+.arrival {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+}
+.arrivalTabs button {
+  flex: 1;
+  justify-content: center;
+  gap: 9px;
+  font-size: 15px;
+  min-height: 48px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.arrivalTabs [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.arrivalTabs button:focus-visible,
+.arrivalRoute:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--sky);
+}
+.arrivalView {
+  height: clamp(270px, 23vw, 370px);
+  position: relative;
+  overflow: hidden;
+  background: var(--pale);
+}
+.arrivalView > img {
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.arrivalPin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-18px, calc(-100% - 13px));
+  border-radius: 5px;
+  background: var(--ink);
+  color: white;
+  padding: 11px 15px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px #041a3326;
+}
+.arrivalPin:after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -21px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--blue);
+  width: 16px;
+  height: 16px;
+  border: 3px solid white;
+  box-shadow: 0 0 0 8px #0b6cae38;
+}
+.arrivalZoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  box-shadow: 0 2px 12px #041a3320;
+}
+.arrival button,
+.arrivalRoute {
+  transition: background 0.2s;
+}
+.arrivalZoom button,
+.arrivalInfo button {
+  display: grid;
+  place-items: center;
+  background: white;
+  width: 44px;
+  height: 44px;
+  color: var(--blue);
+}
+.arrivalZoom button + button {
+  border-top: 1px solid var(--rule);
+}
+.arrival button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.arrivalZoom button:hover,
+.arrivalInfo button:hover {
+  background: #edf5fc;
+}
+.attribution {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 5px 9px;
+  background: #ffffffeb;
+  font-size: 11px;
+  color: var(--ink);
+}
+.arrivalInfo {
+  padding: 18px 20px;
+  font-size: 15px;
+  gap: 6px;
+}
+.arrivalInfo button {
+  flex: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.arrival [role="status"]:not(:empty) {
+  padding: 0 20px 14px;
+  font-size: 14px;
+  color: var(--blue);
+}
+.arrivalRoute {
+  width: 100%;
+  justify-content: center;
+  background: var(--blue);
+  color: white;
+  border-radius: 0;
+  font-size: 16px;
+}
+.arrivalRoute:hover {
+  background: var(--ink);
+}
+#ubicacion {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 1160px) {
+  .endGrid {
+    grid-template-columns: 1fr 1fr auto 46px;
+  }
+  .endGrid nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+  }
+  .endGrid {
+    gap: 24px;
+  }
+  .endBase {
+    justify-content: flex-start;
+    column-gap: 28px;
+  }
+}
+@media (max-width: 880px) {
+  .endGrid {
+    grid-template-columns: 1fr 1fr 46px;
+  }
+  .endBrand {
+    grid-column: 1/3;
+  }
+  .endUp {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .endGrid nav {
+    grid-row: 3;
+  }
+  .endGrid address:nth-of-type(2) {
+    grid-column: 2/4;
+  }
+  .portalDrawing {
+    width: 38%;
+  }
+  .endLead h2 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 620px) {
+  .endLead {
+    position: relative;
+    display: block;
+  }
+  .portalDrawing {
+    width: 100%;
+    margin-top: 30px;
+    max-height: 140px;
+  }
+  .endGrid {
+    padding-block: 32px;
+    grid-template-columns: 1fr 46px;
+  }
+  .endGrid address,
+  .endGrid address:nth-of-type(2) {
+    grid-column: 1/-1;
+  }
+  .endGrid nav {
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .endBrand {
+    grid-column: 1;
+  }
+  .endUp {
+    grid-column: 2;
+  }
+  .endBase {
+    display: grid;
+    gap: 10px;
+  }
+  .endBase div {
+    gap: 0 16px;
+  }
+  .arrivalRoute {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  .arrivalInfo {
+    padding: 14px;
+  }
+  .arrivalView {
+    height: 250px;
+  }
+  .endGrid a {
+    min-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrivalView > img {
+    transition: none;
+  }
+}

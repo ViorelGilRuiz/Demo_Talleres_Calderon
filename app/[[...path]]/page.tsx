@@ -1,3 +1,4 @@
+import { Location } from "../location";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -180,37 +181,8 @@ function Contact() {
             {contact.phone}
           </a>
           <a href={"mailto:" + contact.mail}>{contact.mail}</a>
-          <p>
-            {contact.street}
-            <br />
-            {contact.town}
-          </p>
         </address>
-        <figure>
-          <Image
-            src="/fotos/fachada.webp"
-            alt="Fachada de Talleres Calderón con el rótulo azul y una furgoneta"
-            width={1280}
-            height={720}
-            unoptimized
-          />
-        </figure>
-        <a
-          className="map"
-          href={contact.route}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            src="/images/epila.svg"
-            alt="Plano del polígono Valdemuel"
-            fill
-            unoptimized
-          />
-          <span>
-            Cómo llegar <ArrowUpRight size={18} />
-          </span>
-        </a>
+        <Location />
       </div>
     </div>
   );
