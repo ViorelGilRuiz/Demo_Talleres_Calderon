@@ -106,7 +106,7 @@ for (const job of jobs) {
   const picture = sharp(Buffer.from(data, "base64"));
   if (job.mode === "foto") picture.flatten({ background: "#dfe6ec" });
   await picture
-    .webp({ quality: 76, alphaQuality: 70 })
+    .webp({ quality: 76 })
     .toFile(
       `${out}/${only.length ? job.key.replace(/[:,]/g, "_").slice(0, 60) : job.name}.webp`,
     );
