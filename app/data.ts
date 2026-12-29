@@ -4,17 +4,25 @@ export const contact = [
   "info@tallerescalderon.com",
   "Polígono Valdemuel, Avda. Opel España, nave 5",
 ];
-export const categories = [
-  "Inoxidable",
+const kinds = [
+  "Acero inoxidable",
   "Carpintería metálica",
-  "Cerramientos",
-  "EDAR",
+  "Carpintería metálica",
+  "Depuradoras de agua",
   "Estructuras metálicas",
   "Marquesinas",
   "Mantenimiento industrial",
   "Máquinas",
   "Otros trabajos",
+  "Sector farmacéutico",
+  "Corte láser",
 ];
+// Orden indicado por el cliente
+export const categories = [4, 5, 1, 6, 0, 3, 9, 10, 7, 8].map((i) => kinds[i]);
+export const clients = ["Cargobull", "ASCH", "FCC", "SMR"];
+// Las imágenes a partir de la 30 son fotogramas reales del taller y sus obras
+export const caption = (id: number) =>
+  id >= 30 ? "Imagen real de Talleres Calderón" : "Imagen ilustrativa";
 export type Entry = {
   slug: string;
   title: string;
@@ -28,50 +36,56 @@ export const services: Entry[] = (
     [
       "estructuras",
       "Estructuras metálicas",
-      "Fabricación y montaje de estructuras y escaleras. Para estudiar una obra, indícanos las dimensiones, el emplazamiento y los accesos para el montaje.",
-      4,
+      "Fabricación y montaje de naves, marquesinas y escaleras. Para estudiar una obra, indícanos las dimensiones, el emplazamiento y los accesos para el montaje.",
+      31,
     ],
     [
-      "caldereria",
-      "Calderería y soldadura",
-      "Cizallado y corte por plasma, plegado, curvado y punzonado en series cortas. Soldamos acero, inoxidable y aluminio con técnicas como TIG.",
-      -1,
+      "corte-laser",
+      "Corte láser y CNC",
+      "Cortamos chapa por láser y conformamos piezas con control numérico. Envíanos el dibujo, el material, el espesor y el número de unidades.",
+      43,
     ],
     [
       "mecanizados",
       "Mecanizados",
       "Trabajo de piezas en torno y fresa. Incluye en tu consulta el plano, las tolerancias, el material y el número de unidades.",
-      7,
+      35,
+    ],
+    [
+      "caldereria",
+      "Calderería y soldadura",
+      "Plegado, curvado y punzonado en series cortas. Soldamos acero, inoxidable y aluminio con técnicas como TIG.",
+      38,
     ],
     [
       "carpinteria",
       "Carpintería metálica",
-      "Puertas, ventanas, balcones y divisiones a medida. Las medidas del hueco y el sentido de apertura ayudan a definir la solución.",
+      "Puertas, escaleras, balcones y divisiones a medida. Las medidas del hueco y el sentido de apertura ayudan a definir la solución.",
       1,
     ],
     [
       "inoxidable",
       "Acero inoxidable",
-      "Barandillas de protección y decoración, rótulos y elementos para estaciones depuradoras de aguas residuales. Cuéntanos dónde se instalará cada pieza.",
-      0,
+      "Barandillas, rótulos y piezas para depuradoras y laboratorios farmacéuticos. Cuéntanos dónde se instalará cada pieza.",
+      32,
+    ],
+    [
+      "mantenimiento",
+      "Mantenimiento industrial",
+      "Mantenimiento y reparación de instalaciones y contenedores. Describe el equipo, su ubicación y la disponibilidad de la línea para planificar la intervención.",
+      47,
+    ],
+    [
+      "depuradoras",
+      "Depuradoras de agua",
+      "Trabajos metálicos para estaciones depuradoras de aguas residuales. El archivo incluye instalaciones de Cariñena, Ejea, Épila y Horta de Sant Joan.",
+      33,
     ],
     [
       "cerramientos",
       "Cerramientos y cubiertas",
       "Cerramientos, lucernarios de policarbonato, cubiertas para chimeneas y remates metálicos. Suministro de material cortado y plegado a medida.",
       2,
-    ],
-    [
-      "mantenimiento",
-      "Mantenimiento industrial",
-      "Mantenimiento y reparación de instalaciones. Describe el equipo, su ubicación y la disponibilidad de la línea para planificar la intervención.",
-      6,
-    ],
-    [
-      "depuradoras",
-      "Depuración de aguas",
-      "Trabajos metálicos para estaciones depuradoras de aguas residuales. El archivo incluye instalaciones de Cariñena, Ejea, Épila y Horta de San Joan.",
-      3,
     ],
   ] as [string, string, string, number][]
 ).map(([id, title, text, image]) => ({
@@ -102,11 +116,18 @@ export const projects: Entry[] = (
     [38, 7, "Aglomeradora para espumas"],
     [40, 7, "Drencher inoxidable"],
     [29, 8, "Otros trabajos"],
+    [101, 6, "Contenedores industriales"],
+    [102, 9, "Trabajos para laboratorios"],
+    [103, 10, "Piezas cortadas por láser"],
   ] as [number, number, string][]
 ).map(([i, image, title]) => ({
   title,
   image:
     new Map<number, number>([
+      [7, 32],
+      [101, 39],
+      [102, 10],
+      [103, 43],
       [8, 9],
       [9, 10],
       [11, 11],
@@ -123,7 +144,7 @@ export const projects: Entry[] = (
       [29, 22],
     ]).get(i) ?? image,
   source: sources[i],
-  category: categories[image],
+  category: kinds[image],
   slug:
     "trabajos/" +
     title
@@ -133,6 +154,18 @@ export const projects: Entry[] = (
       .replaceAll(" ", "-"),
   text:
     new Map<number, string>([
+      [
+        101,
+        "Fabricación y reparación de contenedores metálicos para la industria. Para valorar el trabajo, indica las medidas, la carga y el sistema de elevación.",
+      ],
+      [
+        102,
+        "Trabajos en acero inoxidable para laboratorios y empresas del sector farmacéutico. Indica en tu consulta el acabado y las condiciones de limpieza.",
+      ],
+      [
+        103,
+        "Piezas de chapa cortadas por láser a partir de tu dibujo. Envíanos el archivo, el material, el espesor y las unidades.",
+      ],
       [
         40,
         "Equipo de acero inoxidable para el lavado continuo de palés. El sistema incorpora dos bombas, cadenas inoxidables y un motorreductor. Puede funcionar en automático o con control manual.",
@@ -160,6 +193,8 @@ export const projects: Entry[] = (
       "Para tu sistema de almacenaje, detalla las cargas previstas y el espacio útil.",
       "Para consultar maquinaria, describe el proceso y las dimensiones disponibles.",
       "Para otros encargos, envíanos las medidas y una referencia de la pieza.",
+      "",
+      "",
     ][image],
 }));
 export const pages: Entry[] = (
@@ -167,7 +202,7 @@ export const pages: Entry[] = (
     [
       "",
       "Inicio",
-      "Diseño, fabricación y montaje de estructuras metálicas, calderería y mantenimiento industrial.",
+      "Estructuras metálicas, corte láser y CNC, carpintería metálica, acero inoxidable y mantenimiento industrial en Épila, Zaragoza.",
       -1,
     ],
     [
@@ -185,13 +220,13 @@ export const pages: Entry[] = (
     [
       "trabajos",
       "Trabajos realizados",
-      "Explora el archivo de Talleres Calderón por especialidad. Cada ficha enlaza con la publicación original.",
+      "Estructuras, marquesinas, carpintería metálica, inoxidable y mantenimiento industrial. Explora los trabajos de Talleres Calderón por especialidad.",
       4,
     ],
     [
       "medios-productivos",
-      "Medios productivos",
-      "1.150 m² de taller con acceso para tráileres y vehículos especiales. Dos puentes grúa de 5 y 2,5 toneladas permiten mover las piezas entre las áreas de trabajo.",
+      "El taller de Épila",
+      "3.300 m² de taller con acceso para tráileres y vehículos especiales. Tres puentes grúa permiten mover las piezas entre las áreas de trabajo.",
       8,
     ],
     [
@@ -227,19 +262,19 @@ export const pages: Entry[] = (
     [
       "aviso-legal",
       "Aviso legal",
-      "Propuesta privada de Ibersoft para Talleres Calderón Construcciones Metálicas S.L. El contenido es informativo y no constituye una oferta contractual. Los datos registrales y la titularidad de los recursos quedan pendientes de revisión antes de publicar.",
+      "Propuesta de IPGSOFT para Talleres Calderón Construcciones Metálicas S.L. El contenido es informativo y no constituye una oferta contractual. Los datos registrales y la titularidad de los recursos quedan pendientes de revisión antes de publicar.",
       0,
     ],
     [
       "privacidad",
       "Política de privacidad",
-      "La simulación valida los campos en este navegador. La aplicación no guarda ni envía el contenido del formulario o los adjuntos. Usa datos ficticios. Los enlaces a la web original y el correo abren servicios externos con sus propias condiciones.",
+      "El formulario prepara un mensaje en tu programa de correo. Esta web no guarda ni envía lo que escribes. Tú decides si envías el mensaje a Talleres Calderón. Los enlaces a la web original, los mapas y el correo abren servicios externos con sus propias condiciones.",
       0,
     ],
     [
       "cookies",
       "Política de cookies",
-      "Esta demo no instala cookies de analítica ni publicidad. Los filtros y el estado del panel se mantienen en memoria y se reinician al recargar la página. El alojamiento deberá revisarse antes de publicar.",
+      "Esta web no instala cookies de analítica ni publicidad. Los filtros se mantienen en memoria y se reinician al recargar la página.",
       0,
     ],
   ] as [string, string, string, number][]
@@ -247,7 +282,14 @@ export const pages: Entry[] = (
   slug,
   title,
   text,
-  image: slug === "empresa" ? 23 : slug === "calidad" ? 24 : image,
+  image:
+    slug === "empresa"
+      ? 42
+      : slug === "calidad"
+        ? 41
+        : slug === ""
+          ? 30
+          : image,
 }));
 export const news = [
   "09.02.2016 · Barandillas de acero inoxidable",

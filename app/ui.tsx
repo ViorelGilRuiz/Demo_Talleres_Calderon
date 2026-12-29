@@ -1,5 +1,6 @@
 "use client";
 import { Sound } from "./sound";
+import { Film } from "./film";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,6 +11,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Menu,
+  Phone,
   Play,
   Pause,
   ChevronDown,
@@ -21,13 +23,14 @@ import {
   projects,
   services,
   photo,
+  caption,
+  contact,
   categories,
   type Entry,
 } from "./data";
 export function Header() {
   const path = usePathname(),
-    [solid, set] = useState(false),
-    [review, show] = useState(true);
+    [solid, set] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const scroll = () => set(scrollY > 30);
@@ -47,7 +50,7 @@ export function Header() {
     ));
   const [expanded, expand] = useState(false);
   const dropdown = useRef<HTMLButtonElement>(null);
-  const navigation = [1, 6, 2, 4, 7, 3, 5, 8].map((i) => pages[i]);
+  const navigation = [2, 7, 4, 1, 5].map((i) => pages[i]);
   const directory = (
     <div className="directory">
       {categories.map((cat) => (
@@ -89,7 +92,6 @@ export function Header() {
             if ((e.target as Element).closest("a")) expand(false);
           }}
         >
-          {links(navigation.slice(0, 5))}
           <div className="workNav">
             <Link href="/trabajos" onMouseEnter={() => expand(true)}>
               Trabajos realizados
@@ -104,8 +106,12 @@ export function Header() {
             </button>
             {expanded && directory}
           </div>
-          {links(navigation.slice(6))}
+          {links(navigation)}
         </nav>
+        <a className="call976" href="tel:+34976603870">
+          <Phone size={17} />
+          {contact[0]}
+        </a>
         <button
           className="toggle"
           aria-label="Abrir menú"
@@ -126,29 +132,14 @@ export function Header() {
           <X />
         </button>
         <Link href="/">Inicio</Link>
-        {links(navigation.slice(0, 6))}
+        <Link href="/trabajos">Trabajos realizados</Link>
         <details>
           <summary>Explorar por categoría</summary>
           {directory}
         </details>
-        {links(navigation.slice(6))}
+        {links(navigation)}
         <Link href="/presupuesto">Solicitar presupuesto</Link>
       </dialog>
-      {review && process.env.NEXT_PUBLIC_REVIEW !== "false" && (
-        <aside>
-          <span>Demo v3.0</span>
-          <small>
-            Talleres Calderón · Imágenes ilustrativas · Desarrollado por
-            Ibersoft
-          </small>
-          <button
-            aria-label="Ocultar panel de revisión"
-            onClick={() => show(false)}
-          >
-            <X size={15} />
-          </button>
-        </aside>
-      )}
     </>
   );
 }
@@ -209,7 +200,9 @@ export function Effects() {
                 n: target,
                 duration: 1,
                 onUpdate: () => {
-                  el.textContent = Math.round(val.n).toString();
+                  el.textContent = Math.round(val.n)
+                    .toString()
+                    .replace(/(\d)(\d{3})$/, "$1.$2");
                 },
                 scrollTrigger: { trigger: el, once: true },
               });
@@ -234,98 +227,35 @@ export function CTA() {
 }
 const films = [
   {
-    title: "Torneado CNC",
-    text: "La pieza gira mientras la herramienta retira material. En el primer plano se aprecia cómo cambia el diámetro a medida que avanza el corte.",
-    author: "Vandurit inserti",
-    file: "CNC_lathe.webm",
-    license: "CC BY 3.0",
-    url: "https://creativecommons.org/licenses/by/3.0/",
+    file: "torno",
+    title: "Torneado",
+    text: "La pieza gira y la herramienta retira material hasta dejar el diámetro a medida.",
   },
   {
-    title: "Taladrado en torno",
-    text: "La broca se mantiene en el eje y el engranaje gira a su alrededor. Observa cómo las virutas salen por las ranuras de la broca.",
-    author: "Musicaloris",
-    file: "Drilling_a_gear_wheel_on_a_turning_machine.WebM",
-    license: "CC0 1.0",
-    url: "https://creativecommons.org/publicdomain/zero/1.0/",
+    file: "fresa",
+    title: "Fresado",
+    text: "La fresadora trabaja planos y ranuras con la pieza sujeta en la mordaza.",
+  },
+  {
+    file: "soldadura",
+    title: "Soldadura",
+    text: "Unimos los perfiles con soldadura TIG antes de repasar cada cordón.",
+  },
+  {
+    file: "plegado",
+    title: "Plegado",
+    text: "La plegadora da forma a la chapa. Dos operarios guían las piezas más largas.",
   },
 ];
-export function Cinema({ compact = false }: { compact?: boolean }) {
+export function Cinema() {
   const [current, choose] = useState(0);
-  const film = films[current],
-    player = useRef<HTMLVideoElement>(null),
-    modal = useRef<HTMLDialogElement>(null);
-  const display = (
-    <>
-      <div className="filmTabs">
-        {films.map((f, i) => (
-          <button
-            key={i}
-            aria-pressed={i === current}
-            onClick={() => choose(i)}
-          >
-            0{i + 1} · {f.title}
-          </button>
-        ))}
-      </div>
-      <video
-        key={current}
-        ref={player}
-        controls
-        playsInline
-        muted
-        loop
-        preload="none"
-        poster={"/videos/" + current + ".jpg"}
-        aria-label={film.title + " · vídeo de muestra sin sonido"}
-      >
-        <source src={"/videos/" + current + ".mp4"} type="video/mp4" />
-        <source src={"/videos/" + current + ".webm"} type="video/webm" />
-      </video>
-      <div className="credits">
-        Vídeo de muestra externo ·{" "}
-        <a href={"https://commons.wikimedia.org/wiki/File:" + film.file}>
-          {film.author}
-        </a>{" "}
-        · <a href={film.url}>{film.license}</a> · Edición sin sonido
-      </div>
-    </>
-  );
-  if (compact)
-    return (
-      <>
-        <button
-          className="watch"
-          onClick={() => {
-            modal.current?.showModal();
-            player.current?.play().catch(() => {});
-          }}
-        >
-          <Play size={16} fill="currentColor" />
-          Ver vídeos
-        </button>
-        <dialog
-          className="screen"
-          aria-label="Vídeos de muestra"
-          ref={modal}
-          onClose={() => player.current?.pause()}
-        >
-          <button
-            aria-label="Cerrar vídeos"
-            onClick={() => modal.current?.close()}
-          >
-            <X />
-          </button>
-          {display}
-        </dialog>
-      </>
-    );
+  const film = films[current];
   return (
     <section className="cinema pad dark" id="procesos">
       <div>
-        <div className="tag">Procesos de fabricación</div>
-        <h2>El metal en movimiento</h2>
-        <div key={current} className="filmCopy">
+        <div className="tag">Grabado en nuestro taller</div>
+        <h2>Así trabajamos el metal</h2>
+        <div key={current} className="filmCopy" aria-live="polite">
           <h3>{film.title}</h3>
           <p>{film.text}</p>
         </div>
@@ -333,15 +263,28 @@ export function Cinema({ compact = false }: { compact?: boolean }) {
           Conocer el mecanizado ↗
         </Link>
       </div>
-      <div>{display}</div>
+      <div>
+        <div className="filmTabs">
+          {films.map((f, i) => (
+            <button
+              key={f.file}
+              aria-pressed={i === current}
+              onClick={() => choose(i)}
+            >
+              {f.title}
+            </button>
+          ))}
+        </div>
+        <Film key={film.file} name={film.file} label={film.title} />
+      </div>
     </section>
   );
 }
 const phases = [
-  { label: "Taller", time: 0, still: 2.8 },
-  { label: "Equipo", time: 7.92, still: 12.5 },
-  { label: "Fabricación", time: 13.56, still: 19.5 },
-  { label: "Montaje", time: 23.6, still: 27 },
+  { label: "Taller", time: 0, still: 1.5 },
+  { label: "Diseño", time: 7.2, still: 10.5 },
+  { label: "Fabricación", time: 14.4, still: 19 },
+  { label: "Montaje", time: 24.4, still: 27 },
 ];
 export function Hero() {
   const [playing, play] = useState(false),
@@ -355,7 +298,7 @@ export function Hero() {
     const sync = () => {
       if (mq.matches) {
         v.pause();
-        v.currentTime = 2.8;
+        v.currentTime = phases[0].still;
       } else v.play().catch(() => {});
     };
     sync();
@@ -373,7 +316,7 @@ export function Hero() {
       <div className="buildFilm">
         <video
           ref={vid}
-          poster="/videos/preview/poster.jpg"
+          poster="/videos/portada.jpg"
           muted
           loop
           playsInline
@@ -396,8 +339,12 @@ export function Hero() {
                 "00:" + String(Math.floor(t)).padStart(2, "0");
           }}
         >
-          <source src="/videos/preview/luz-musica.mp4" type="video/mp4" />
-          <source src="/videos/preview/luz-musica.webm" type="video/webm" />
+          <source
+            src="/videos/portada-movil.mp4"
+            type="video/mp4"
+            media="(max-width: 800px)"
+          />
+          <source src="/videos/portada.mp4" type="video/mp4" />
         </video>
       </div>
       <div className="intro">
@@ -407,8 +354,8 @@ export function Hero() {
           <span>metálicas.</span>
         </h1>
         <p>
-          Llevamos más de 40 años transformando el acero de nuestro taller de
-          Épila en estructuras para naves industriales.
+          Más de 40 años de oficio en Épila. Fabricamos en nuestro taller de
+          3.300 m² y montamos en obra.
         </p>
         <div className="heroActions">
           <CTA />
@@ -475,7 +422,7 @@ export function Hero() {
               }
             >
               <Image
-                src={"/videos/preview/" + k + ".jpg"}
+                src={"/videos/portada-" + k + ".jpg"}
                 alt=""
                 width={80}
                 height={48}
@@ -517,8 +464,10 @@ export function Cards({
         </div>
       )}
       <p className="note">
-        Imágenes ilustrativas generadas para la demo.{" "}
-        {filter ? "Consulta las fotos originales desde cada ficha." : ""}
+        Algunas imágenes son ilustrativas.{" "}
+        {filter
+          ? "Las fichas del archivo enlazan con las fotos originales."
+          : ""}
       </p>
       <div className="cards" key={cat}>
         {list
@@ -557,16 +506,11 @@ export function Viewer({ item }: { item: Entry }) {
         aria-label="Ampliar imagen"
         onClick={() => ref.current?.showModal()}
       >
-        <Image
-          src={photo(item.image)}
-          fill
-          unoptimized
-          alt="Imagen ilustrativa"
-        />
+        <Image src={photo(item.image)} fill unoptimized alt={item.title} />
         <Expand />
       </button>
-      <small>Recreación ilustrativa · No corresponde a una obra real</small>
-      <dialog ref={ref} className="viewer" aria-label="Galería ilustrativa">
+      <small>{caption(item.image)}</small>
+      <dialog ref={ref} className="viewer" aria-label="Galería de trabajos">
         <button aria-label="Cerrar" onClick={() => ref.current?.close()}>
           <X />
         </button>
@@ -584,7 +528,7 @@ export function Viewer({ item }: { item: Entry }) {
               <ArrowLeft />
             </button>
           )}
-          Ilustración · {p.title}
+          {p.title}
           {index >= 0 && (
             <button
               aria-label="Siguiente"
@@ -606,31 +550,50 @@ export function Quote() {
       onInvalid={() => set("Revisa los campos marcados antes de continuar.")}
       onSubmit={(e) => {
         e.preventDefault();
-        e.currentTarget.reset();
-        set("Simulación completada. No se ha enviado ni guardado información.");
+        const data = new FormData(e.currentTarget);
+        const body = [...data]
+          .filter(([, value]) => value)
+          .map(([name, value]) => name + ": " + value)
+          .join("\n");
+        location.href =
+          "mailto:" +
+          contact[1] +
+          "?subject=" +
+          encodeURIComponent("Presupuesto · " + data.get("Servicio")) +
+          "&body=" +
+          encodeURIComponent(body);
+        set(
+          "Hemos preparado el mensaje en tu programa de correo. Adjunta tus planos y envíalo. Si no se abre, escribe a " +
+            contact[1] +
+            " o llama al " +
+            contact[0] +
+            ".",
+        );
       }}
     >
       <div className="wide formTitle">
-        <div className="tag">Simulación</div>
+        <div className="tag">Presupuesto</div>
         <h2>Cuéntanos tu proyecto</h2>
       </div>
       <strong className="wide">
-        Usa datos ficticios. Esta demostración no envía ni guarda información.
-        Los campos con * son obligatorios.
+        Al terminar se abrirá tu correo con el mensaje listo para enviar. Los
+        campos con * son obligatorios.
       </strong>
       <label>
-        Nombre y apellidos *<input required pattern=".*\S.*" minLength={3} />
+        Nombre y apellidos *
+        <input name="Nombre" required pattern=".*\S.*" minLength={3} />
       </label>
       <label>
         Empresa
-        <input />
+        <input name="Empresa" />
       </label>
       <label>
-        Correo electrónico *<input required type="email" />
+        Correo electrónico *<input name="Correo" required type="email" />
       </label>
       <label>
         Teléfono *
         <input
+          name="Teléfono"
           required
           type="tel"
           pattern="[+0-9 ]{7,20}"
@@ -645,7 +608,7 @@ export function Quote() {
       </label>
       <label className="wide">
         Servicio requerido *
-        <select required defaultValue="">
+        <select name="Servicio" required defaultValue="">
           <option value="" disabled>
             Elige una especialidad
           </option>
@@ -658,6 +621,7 @@ export function Quote() {
       <label className="wide">
         Descripción del proyecto *
         <textarea
+          name="Proyecto"
           required
           minLength={10}
           rows={5}
@@ -670,12 +634,8 @@ export function Quote() {
           }
         />
       </label>
-      <label className="wide">
-        Planos, fotografías o documentación
-        <input multiple type="file" />
-      </label>
       <button className="btn">
-        Simular envío <ArrowUpRight />
+        Preparar mensaje <ArrowUpRight />
       </button>
       <p role="status">{msg}</p>
     </form>

@@ -1,13 +1,12 @@
 "use client";
-import { Sound } from "./sound";
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import { Film } from "./film";
+import { ClientBanner, WorksMap } from "./clientes";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
-  Pause,
-  Play,
   Factory,
   HardHat,
   House,
@@ -22,7 +21,15 @@ import {
   Cog,
   ScanLine,
 } from "lucide-react";
-import { photo, news, services, projects, contact, pages } from "./data";
+import {
+  photo,
+  caption,
+  news,
+  services,
+  projects,
+  contact,
+  pages,
+} from "./data";
 import { Cards, Cinema, Quote } from "./ui";
 import { Workshop } from "./studio";
 
@@ -35,43 +42,43 @@ const editions: Record<
     "empieza en el plano.",
     "Definimos las medidas en plano, elegimos el acero y preparamos el acabado que protegerá cada pieza.",
     "Ver el proceso",
-    25,
+    41,
   ],
   servicios: [
     "Del acero",
     "a la obra.",
-    "Estructuras, calderería y mecanizados. Ocho especialidades para fabricar una pieza o levantar una nave completa.",
+    "Corte láser y CNC, estructuras, calderería y mecanizados. Nueve especialidades para fabricar una pieza o levantar una nave completa.",
     "Explorar servicios",
-    -1,
+    43,
   ],
   "medios-productivos": [
-    "Capacidad",
-    "industrial.",
-    "En los 1.150 m² del taller de Épila cortamos, plegamos y mecanizamos el acero antes del montaje.",
-    "Visitar el taller",
-    26,
+    "El taller",
+    "de Épila.",
+    "3.300 m² y tres puentes grúa para cortar, plegar, soldar y mecanizar el acero antes del montaje.",
+    "Ver la capacidad",
+    40,
   ],
   clientes: [
     "Cada obra,",
     "un equipo.",
-    "Trabajamos con industrias, constructoras y particulares. Elige tu sector y descubre cómo preparar tu proyecto.",
-    "Elegir sector",
-    27,
+    "Trabajamos con industrias, constructoras y particulares. Conoce a nuestros clientes y dónde hemos trabajado.",
+    "Ver clientes",
+    46,
   ],
   trabajos: [
     "Acero",
     "en obra.",
-    "Del primer pórtico a la cubierta. Sigue el montaje en 3D y descubre nuestras obras de estructura y carpintería metálica.",
+    "Estructuras, marquesinas, carpintería metálica, mantenimiento industrial y acero inoxidable. Filtra por especialidad.",
     "Abrir galería",
-    28,
-    "nave",
+    31,
+    "montaje",
   ],
   contacto: [
     "Hablemos",
     "de tu proyecto.",
     "Cuéntanos qué pieza o estructura necesitas. Si ya tienes un croquis, envíalo al equipo de Épila por correo.",
     "Ver contacto",
-    23,
+    30,
   ],
   novedades: [
     "Historias",
@@ -82,82 +89,6 @@ const editions: Record<
   ],
 };
 
-function Film({ name }: { name: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [moving, set] = useState(false);
-  const stopped = useRef(false);
-  useEffect(() => {
-    const v = ref.current!,
-      mq = matchMedia("(prefers-reduced-motion: reduce)");
-
-    const update = () => {
-      if (mq.matches || stopped.current) v.pause();
-      else v.play().catch(() => {});
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) v.pause();
-      else update();
-    });
-    observer.observe(v);
-    mq.addEventListener("change", update);
-    return () => {
-      observer.disconnect();
-      mq.removeEventListener("change", update);
-    };
-  }, []);
-  return (
-    <div className="filmArt">
-      <video
-        muted
-        playsInline
-        loop
-        ref={ref}
-        onPlay={() => set(true)}
-        onPause={() => set(false)}
-        preload="none"
-        poster={
-          name === "nave"
-            ? "/videos/preview/estructura.jpg"
-            : "/videos/" + name + ".jpg"
-        }
-        aria-label={
-          name === "nave"
-            ? "Montaje de una nave en 3D"
-            : "Ejemplo externo de mecanizado"
-        }
-      >
-        <source
-          src={
-            (name === "nave"
-              ? "/videos/preview/estructura-musica"
-              : "/videos/" + name) + ".mp4"
-          }
-          type="video/mp4"
-        />
-        <source
-          src={
-            (name === "nave"
-              ? "/videos/preview/estructura-musica"
-              : "/videos/" + name) + ".webm"
-          }
-          type="video/webm"
-        />
-      </video>
-      {name === "nave" && <Sound video={ref} />}
-      <button
-        className="round"
-        aria-label={moving ? "Pausar animación" : "Reproducir animación"}
-        onClick={() => {
-          const v = ref.current!;
-          if (v.paused) v.play().catch(() => {});
-          else v.pause();
-        }}
-      >
-        {moving ? <Pause /> : <Play />}
-      </button>
-    </div>
-  );
-}
 function Mast({ slug }: { slug: string }) {
   const [a, b, copy, action, img, film] = editions[slug];
   return (
@@ -179,11 +110,11 @@ function Mast({ slug }: { slug: string }) {
       </div>
       <figure>
         {film ? (
-          <Film name={film} />
+          <Film name={film} label="Montaje de una nave" />
         ) : (
           <Image src={photo(img)} alt="" fill unoptimized priority />
         )}
-        <figcaption>{film ? "Montaje en 3D" : "Imagen ilustrativa"}</figcaption>
+        <figcaption>{caption(img)}</figcaption>
       </figure>
     </div>
   );
@@ -193,21 +124,21 @@ const checks = [
     "Diseño y planos",
     "AutoCAD · Inventor · CYPE",
     "Estudiamos la geometría y los puntos de unión antes de fabricar. Los dibujos en dos y tres dimensiones permiten revisar cómo encajan las piezas.",
-    23,
+    41,
     DraftingCompass,
   ],
   [
     "Materiales",
     "Selección del acero",
     "Solicitamos a los proveedores certificados de calidad de los materiales. El tipo de pieza y el entorno de uso orientan la elección del metal.",
-    28,
+    40,
     Layers,
   ],
   [
     "Fabricación",
     "Corte · Plegado · Soldadura",
     "A partir del plano, cortamos y conformamos los perfiles y las chapas. El mecanizado y la soldadura preparan las uniones para el montaje.",
-    -1,
+    39,
     Ruler,
   ],
   [
@@ -230,7 +161,9 @@ function Quality() {
         <div className="processGrid">
           <figure key={i}>
             <Image fill unoptimized src={photo(checks[i][3])} alt="" />
-            <figcaption>Imagen ilustrativa · 0{i + 1} / 04</figcaption>
+            <figcaption>
+              {caption(checks[i][3])} · 0{i + 1} / 04
+            </figcaption>
           </figure>
           <div>
             {checks.map(([name, sub, copy, , Icon], j) => (
@@ -264,15 +197,7 @@ function Quality() {
           </Link>
         </div>
         <div>
-          <Film name="0" />
-          <small>
-            Muestra externa sin sonido ·{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:CNC_lathe.webm">
-              Vandurit inserti
-            </a>{" "}
-            ·{" "}
-            <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
-          </small>
+          <Film name="torno" label="Torneado" />
         </div>
       </section>
     </>
@@ -293,12 +218,7 @@ function Catalog() {
         <div className="serviceDeck">
           {services.map((p, i) => (
             <Link key={p.slug} href={"/" + p.slug}>
-              <Image
-                fill
-                unoptimized
-                src={photo([28, -1, 7, 1, 0, 2, 26, 3][i])}
-                alt=""
-              />
+              <Image fill unoptimized src={photo(p.image)} alt="" />
               <span className="deckNo">0{i + 1}</span>
               <div>
                 <h3>{p.title}</h3>
@@ -306,13 +226,14 @@ function Catalog() {
                   {
                     [
                       "Fabricación y montaje de naves y escaleras",
-                      "Chapa, curvado y uniones soldadas",
+                      "Chapa cortada a partir de tu dibujo",
                       "Piezas en torno y fresa",
+                      "Plegado, curvado y uniones soldadas",
                       "Puertas, balcones y divisiones",
-                      "Barandillas, rótulos y piezas a medida",
+                      "Barandillas, depuradoras y laboratorios",
+                      "Instalaciones y contenedores",
+                      "Tuberías y elementos metálicos",
                       "Protección de fachadas y cubiertas",
-                      "Intervenciones en instalaciones",
-                      "Elementos metálicos para depuradoras",
                     ][i]
                   }
                 </p>
@@ -322,7 +243,7 @@ function Catalog() {
           ))}
         </div>
         <small className="fine">
-          Imágenes ilustrativas de las especialidades.
+          Las imágenes de carpintería y cerramientos son ilustrativas.
         </small>
       </section>
       <section className="pad machineBand dark">
@@ -330,14 +251,14 @@ function Catalog() {
           <div className="tag">Construcciones metálicas</div>
           <h2>Así se levanta una nave</h2>
           <p>
-            Desde los pilares hasta el cierre de la cubierta. Sigue el orden de
-            montaje en esta recreación tridimensional.
+            Colocamos los pilares con grúa y ensamblamos las cerchas a pie de
+            obra hasta completar la estructura.
           </p>
           <Link className="see" href="/servicios/estructuras">
             Ver estructuras <ArrowUpRight />
           </Link>
         </div>
-        <Film name="nave" />
+        <Film name="montaje" label="Montaje de una nave" />
       </section>
     </>
   );
@@ -346,12 +267,12 @@ const equipment = [
   [
     Construction,
     "Movimiento de cargas",
-    "Puentes grúa de 5 y 2,5 toneladas. Acceso para tráileres y vehículos especiales.",
+    "Tres puentes grúa. Acceso para tráileres y vehículos especiales.",
   ],
   [
     ScanLine,
     "Corte y conformado",
-    "Cizalla y plegadora CNC, sierras de cinta y curvadoras para chapa, tubos y perfiles.",
+    "Corte láser, cizalla y plegadora CNC, sierras de cinta y curvadoras para chapa, tubos y perfiles.",
   ],
   [
     Cog,
@@ -369,10 +290,10 @@ function Means() {
     <>
       <div className="pad capacity">
         {[
-          ["1.150 m²", "Superficie del taller"],
-          ["5 t", "Puente grúa principal"],
-          ["2,5 t", "Segundo puente grúa"],
+          ["3.300 m²", "Superficie del taller"],
+          ["3", "Puentes grúa"],
           ["200 m²", "Pintura y secado"],
+          ["+40", "Años de oficio"],
         ].map(([n, s]) => (
           <div key={n}>
             <strong>{n}</strong>
@@ -407,7 +328,7 @@ const sectors = [
     "Mantener la producción en marcha",
     "Mecanizamos piezas, realizamos trabajos de mantenimiento y fabricamos elementos para instalaciones industriales.",
     "Indica la función de la pieza, el material y las ventanas de parada de la línea.",
-    26,
+    34,
     16,
   ],
   [
@@ -416,7 +337,7 @@ const sectors = [
     "Coordinar el montaje en obra",
     "Fabricamos estructuras, marquesinas y cerramientos, desde la preparación de perfiles hasta el ensamblaje en obra.",
     "Comparte planos, cotas y condiciones de acceso para los medios de elevación.",
-    28,
+    31,
     14,
   ],
   [
@@ -425,11 +346,20 @@ const sectors = [
     "Resolver cada espacio a medida",
     "Escaleras, barandillas, puertas y separaciones adaptadas al espacio disponible.",
     "Un croquis con medidas y una foto del hueco ayudan a elegir la solución.",
-    1,
+    32,
     3,
   ],
 ] as const;
 function Customers() {
+  return (
+    <>
+      <ClientBanner />
+      <Sectors />
+      <WorksMap />
+    </>
+  );
+}
+function Sectors() {
   const [i, pick] = useState(0);
   const [, , title, copy, tip, img, example] = sectors[i];
   return (
@@ -449,7 +379,7 @@ function Customers() {
       <div className="sectorCard" aria-live="polite" key={i}>
         <figure>
           <Image fill unoptimized src={photo(img)} alt="" />
-          <figcaption>Imagen ilustrativa</figcaption>
+          <figcaption>{caption(img)}</figcaption>
         </figure>
         <div>
           <h3>{title}</h3>
@@ -472,7 +402,7 @@ function Portfolio() {
     <section className="pad portfolio">
       <div className="sectionTitle">
         <div className="tag">Trabajos realizados</div>
-        <h2>Archivo de proyectos</h2>
+        <h2>Nuestros trabajos</h2>
       </div>
       <Cards filter list={projects} />
     </section>
@@ -507,7 +437,6 @@ function Desk() {
             50290 Épila, Zaragoza
           </div>
         </a>
-        <p>Otro número de contacto · 976 603 712</p>
       </div>
       <Quote />
     </section>
@@ -536,12 +465,12 @@ function Stories() {
             <article key={date + title}>
               <figure>
                 <Image
-                  src={photo([0, 6, 21, 18, 3][i])}
+                  src={photo([32, 6, 21, 18, 33][i])}
                   alt=""
                   fill
                   unoptimized
                 />
-                <figcaption>Imagen ilustrativa</figcaption>
+                <figcaption>{caption([32, 6, 21, 18, 33][i])}</figcaption>
               </figure>
               <div>
                 <time dateTime={date.split(".").reverse().join("-")}>

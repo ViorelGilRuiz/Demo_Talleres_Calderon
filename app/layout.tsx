@@ -6,6 +6,7 @@ import "./studio.css";
 import "./layout.css";
 import "./features.css";
 import "./finish.css";
+import "./cliente.css";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowUp } from "lucide-react";
 import { Header, Effects } from "./ui";
@@ -84,7 +85,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="footBase">
-            <span>© Talleres Calderón · Diseño de Ibersoft</span>
+            <span>
+              © Talleres Calderón · Diseñado y desarrollado por IPGSOFT
+            </span>
             <div>
               {pages.slice(10).map((p) => (
                 <Link prefetch={false} key={p.slug} href={"/" + p.slug}>

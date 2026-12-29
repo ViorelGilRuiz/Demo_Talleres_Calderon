@@ -1,4 +1,7 @@
 # Registro de recursos
+## 4.0 · Material real
+Las imágenes 30 a 47 y todos los vídeos de public/videos proceden de «Talleres Calderon.mp4», facilitado por el cliente. El original es una producción difundida por FEDIVALCA. Confirmar permiso de reutilización y de las personas que aparecen. Montaje reproducible con tools/montaje.mjs. tools/musica.m4a es la música de la versión 3.0, licencia por confirmar. Los apartados siguientes sobre vídeos externos y animación 3D describen versiones anteriores.
+
 Todas las vistas WebP son ilustraciones generadas con OpenAI para esta propuesta. No acreditan obras ni instalaciones. No se ha incorporado fotografía de terceros ni se afirma exclusividad. Validar uso definitivo con el cliente. La cabecera privada usa el logotipo horizontal original de https://tallerescalderon.com/wp-content/uploads/2024/05/logo-talleres-calderon.jpg por petición del usuario. Confirmar autorización antes de publicar.
 
 - hero y mobile corresponden a una misma escena de soldadura.

@@ -1,18 +1,11 @@
 import { Feature } from "../features";
-import { Phone, Mail, MapPin, ShieldCheck, Users } from "lucide-react";
+import { ClientBanner, WorksMap } from "../clientes";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { Studio, Selected, Workshop } from "../studio";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  all,
-  pages,
-  projects,
-  news,
-  contact,
-  photo,
-  type Entry,
-} from "../data";
+import { all, pages, projects, contact, photo, type Entry } from "../data";
 import { Cinema, Hero, Cards, Viewer, Quote, CTA } from "../ui";
 type Props = { params: Promise<{ path?: string[] }> };
 export function generateStaticParams() {
@@ -43,12 +36,12 @@ function Stats() {
       </div>
       <div>
         <b>
-          <span data-count="1150">1150</span> m²
+          <span data-count="3300">3.300</span> m²
         </b>
         Superficie de taller
       </div>
       <div>
-        <b>200 m²</b>Pintura y secado
+        <b>3</b>Puentes grúa
       </div>
     </div>
   );
@@ -58,7 +51,7 @@ function Story() {
     <section id="empresa" className="story pad">
       <div>
         <div className="tag">La empresa</div>
-        <h2>Del primer trazo al último ajuste.</h2>
+        <h2>Un taller familiar con más de 40 años.</h2>
         <p>{pages[1].text}</p>
         <Link className="see" href="/empresa">
           Conoce nuestra historia ↗
@@ -68,11 +61,11 @@ function Story() {
         <Image
           width={760}
           height={504}
-          src={photo(23)}
+          src={photo(42)}
           unoptimized
-          alt="Ilustración de la revisión de planos en el taller"
+          alt="Dos miembros del equipo de Talleres Calderón junto a la plegadora"
         />
-        <figcaption>Diseño y planificación · Imagen ilustrativa</figcaption>
+        <figcaption>El equipo, en el taller de Épila</figcaption>
       </figure>
       <Stats />
     </section>
@@ -84,7 +77,7 @@ function Location() {
     <section id="ubicacion" className="location pad visit">
       <div>
         <div className="tag">Épila · Zaragoza</div>
-        <h2>Ven al taller</h2>
+        <h2>El taller de Épila</h2>
         <p>
           Polígono Industrial Valdemuel
           <br />
@@ -102,22 +95,6 @@ function Location() {
       </div>
       <SiteMap />
     </section>
-  );
-}
-function Archive() {
-  return (
-    <div className="newsList">
-      {news.map((n) => {
-        const [date, title] = n.title.split(" · ");
-        return (
-          <a key={n.url} href={n.url}>
-            <span>{date}</span>
-            <strong>{title}</strong>
-            <span aria-hidden="true">↗</span>
-          </a>
-        );
-      })}
-    </div>
   );
 }
 function Details({ p }: { p: Entry }) {
@@ -145,7 +122,7 @@ function Details({ p }: { p: Entry }) {
             )}
             {id !== 4 && (
               <Link className="more" href="/medios-productivos">
-                Ver medios productivos ↗
+                Conocer el taller ↗
               </Link>
             )}
             <CTA />
@@ -185,7 +162,6 @@ function Details({ p }: { p: Entry }) {
             <Phone />
             <strong>Teléfono</strong>
             <a href="tel:+34976603870">{contact[0]}</a>
-            <span>976 603 712</span>
           </div>
           <div>
             <Mail />
@@ -213,39 +189,13 @@ export default async function Page(props: Props) {
       {!p.slug ? (
         <>
           <Hero />
+          <ClientBanner />
           <Story />
           <Studio />
           <Selected />
           <Workshop />
           <Cinema />
-          <section className="assurance pad">
-            {[6, 7].map((i) => (
-              <Link key={i} href={"/" + pages[i].slug}>
-                <div className="badgeIcon">
-                  {i === 6 ? <ShieldCheck /> : <Users />}
-                </div>
-                <div className="tag">{pages[i].title}</div>
-                <h3>
-                  {i === 6
-                    ? "Del diseño al acabado"
-                    : "Industria, construcción y particulares"}
-                </h3>
-                <p>
-                  {i === 6
-                    ? "Del plano en 3D al tratamiento de la superficie, cada pieza se prepara para las condiciones de la obra."
-                    : "¿Una escalera a medida, un recambio o una nave completa? Consulta qué datos necesitamos para preparar tu propuesta."}
-                </p>
-                <span className="see">
-                  Ver {pages[i].title.toLowerCase()} ↗
-                </span>
-              </Link>
-            ))}
-          </section>
-          <section className="pad journal">
-            <div className="tag">Archivo del taller · 2012 — 2016</div>
-            <h2>Novedades</h2>
-            <Archive />
-          </section>
+          <WorksMap />
         </>
       ) : [2, 3, 4, 5, 6, 7, 8].includes(pages.indexOf(p)) ? (
         <Feature slug={p.slug} />

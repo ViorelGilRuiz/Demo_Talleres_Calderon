@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { all } from "../app/data";
 const base = "http://127.0.0.1:3410";
 test.setTimeout(180000);
+test.describe.configure({ mode: "parallel" });
 test("rutas, navegación, accesibilidad y formulario", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -83,7 +84,9 @@ test("rutas, navegación, accesibilidad y formulario", async ({ page }) => {
   await page.goto(base);
   await page.getByLabel("Abrir menú").click();
   await page.locator("dialog.menu").getByText("Trabajos realizados").click();
-  await page.getByRole("button", { name: "EDAR", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Depuradoras de agua", exact: true })
+    .click();
   await expect(page.locator(".cards a")).toHaveCount(4);
   await page.locator(".cards a").first().click();
   await page.getByLabel("Ampliar imagen").click();
@@ -97,17 +100,13 @@ test("rutas, navegación, accesibilidad y formulario", async ({ page }) => {
   await page.getByLabel("Teléfono").fill("123456789");
   await page.locator("select").selectOption({ index: 1 });
   await page.locator("textarea").fill("Prueba de simulación");
-  await page.locator("[type=file]").setInputFiles({
-    name: "demo.txt",
-    mimeType: "text/plain",
-    buffer: Buffer.from("test"),
-  });
   await page.waitForLoadState("networkidle");
   const sent: string[] = [];
   page.on("request", (r) => sent.push(r.url()));
   await page.locator("form button").click();
-  await expect(page.getByRole("status")).toContainText("completada");
-  expect(sent).toEqual([]);
+  await expect(page.getByRole("status")).toContainText("preparado");
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toMatch(/^mailto:info@tallerescalderon\.com\?/);
   expect(errors.slice(0, 4)).toEqual([]);
   expect((await page.goto(base + "/inexistente"))?.status()).toBe(404);
 });
@@ -128,32 +127,47 @@ test("WebKit móvil", async () => {
   }
   await browser.close();
 });
-test("Cabecera original y dos vídeos de muestra", async ({ page }) => {
+test("Cabecera, vídeos del taller y clientes", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(base);
-  await expect(page.locator("header nav > a")).toHaveCount(7);
   await page.getByLabel("Categorías de trabajos").click();
-  await expect(page.locator("nav .directory a")).toHaveCount(20);
+  await expect(page.locator("nav .directory a")).toHaveCount(23);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Ver vídeos" }).click();
-  const modal = page.locator("dialog.screen");
-  for (const title of ["Torneado CNC", "Taladrado en torno"]) {
-    await modal.getByRole("button", { name: new RegExp(title) }).click();
-    const video = modal.locator("video");
-    await video.evaluate(async (v: HTMLVideoElement) => {
-      await v.play();
-    });
+  await expect(page.locator(".call976")).toHaveAttribute(
+    "href",
+    "tel:+34976603870",
+  );
+  for (const [title, file] of [
+    ["Fresado", "fresa"],
+    ["Soldadura", "soldadura"],
+    ["Plegado", "plegado"],
+    ["Torneado", "torno"],
+  ]) {
+    await page.locator(".filmTabs").getByText(title, { exact: true }).click();
+    const video = page.locator(".cinema video");
+    await expect(video.locator("source")).toHaveAttribute(
+      "src",
+      "/videos/" + file + ".mp4",
+    );
     await expect
       .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
       .toBeGreaterThan(0.1);
   }
-  await page.keyboard.press("Escape");
-  await expect(modal).not.toBeVisible();
-  await expect
-    .poll(() =>
-      modal.locator("video").evaluate((v: HTMLVideoElement) => v.paused),
-    )
-    .toBe(true);
+  for (const name of ["Cargobull", "ASCH", "FCC", "SMR"])
+    await expect(
+      page.locator(".clientTrack li").getByText(name, { exact: true }).first(),
+    ).toBeAttached();
+  await expect(page.locator("body")).not.toContainText(/idecasa/i);
+  await page.getByLabel("Detener el banner").click();
+  await expect(page.locator(".clientTrack")).toHaveCSS(
+    "animation-play-state",
+    "paused",
+  );
+  await page.locator(".placeList").getByText("Cariñena").click();
+  await expect(page.locator(".placeWorks a")).toHaveAttribute(
+    "href",
+    "/trabajos/edar-carinena",
+  );
 });
 test("Portada, especialidades y visita al taller", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -165,8 +179,8 @@ test("Portada, especialidades y visita al taller", async ({ page }) => {
   await page.locator(".pause").click();
   await expect(clip).toHaveJSProperty("paused", true);
   await page.locator(".reels button").nth(1).click();
-  await expect(page.locator(".cutControls")).toContainText("Pórticos");
-  await expect(page.locator(".street a").first()).toHaveAttribute(
+  await expect(page.locator(".cutControls")).toContainText("00:10");
+  await expect(page.locator(".siteMap .mapPin")).toHaveAttribute(
     "href",
     /41.591612/,
   );
@@ -175,8 +189,8 @@ test("Portada, especialidades y visita al taller", async ({ page }) => {
     "href",
     "/servicios/mecanizados",
   );
-  await page.locator(".model button").last().click();
-  await expect(page.locator(".explain")).toContainText("200 m²");
+  await page.locator(".areaList button").nth(1).click();
+  await expect(page.locator(".explain")).toContainText("Láser");
 });
 
 test("Retícula y márgenes en móvil, tableta y escritorio", async ({ page }) => {
@@ -256,13 +270,13 @@ test("Visita a las siete secciones", async ({ page }) => {
   await page.getByRole("button", { name: "2012" }).click();
   await expect(page.locator(".stories article")).toHaveCount(2);
   await page.goto(base + "/servicios");
-  await expect(page.locator(".serviceDeck a")).toHaveCount(8);
+  await expect(page.locator(".serviceDeck a")).toHaveCount(9);
   await page.goto(base + "/medios-productivos");
-  await page.locator(".model button").nth(1).click();
+  await page.locator(".areaList button").nth(2).click();
   await expect(page.locator(".explain")).toContainText("Torno");
   await page.goto(base + "/contacto");
   await page.locator('a[href="#ubicacion"]').click();
-  await expect(page.locator(".street")).toBeInViewport();
+  await expect(page.locator(".siteMap")).toBeInViewport();
   await page.goto(base + "/trabajos");
   const video = page.locator(".mast video");
   await expect

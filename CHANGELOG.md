@@ -12,3 +12,6 @@ Portada animada en cuatro fases con navegación temporal, reproducción, pausa y
 Secciones centradas, tarjetas alineadas, selector móvil compacto, formularios a dos columnas en escritorio, pie organizado por tema y prueba de regresión de márgenes.
 ## 3.0 · Páginas interiores
 Nuevas vistas de Calidad, Servicios, Medios productivos, Clientes, Trabajos realizados, Contacto y Novedades. Se incorporan recorridos por fases y sectores, selector de año, reproducción en pantalla y acceso al mapa desde contacto.
+
+## 4.0 · Indicaciones del cliente
+Nuevo vídeo de portada y cinco clips de procesos montados con el vídeo del taller, en sustitución de muestras externas y animación 3D. Fotografías reales en portada, servicios y taller. Banner animado de clientes, mapa de localizaciones, corte láser y CNC, contenedores y sector farmacéutico. Capacidad actualizada a 3.300 m² y tres puentes grúa. Menú simplificado con teléfono. El formulario prepara un correo sin guardar datos.

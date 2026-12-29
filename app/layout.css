@@ -402,7 +402,7 @@ address svg {
 }
 .panorama {
   text-align: center;
-  padding-top: calc(130px + var(--space) * 0.83);
+  padding-top: calc(92px + var(--space) * 0.83);
   padding-bottom: calc(var(--space) * 0.83);
 }
 .panorama img {
@@ -1017,7 +1017,7 @@ footer.pad {
 }
 
 .hero.realWorkshop .buildFilm {
-  inset: 130px 0 86px 30%;
+  inset: 92px 0 86px 30%;
   width: auto;
   max-height: 42vw;
   mask-image: linear-gradient(black 70%, transparent);

@@ -37,7 +37,7 @@ main .tag:before {
   padding: 190px var(--edge) 165px;
 }
 .premiere .scene {
-  top: 130px;
+  top: 92px;
   animation: openShot 0.85s both;
 }
 .premiere .scene video {
@@ -683,7 +683,7 @@ main .panorama h1 {
 }
 .buildFilm {
   position: absolute;
-  inset: 130px 0 124px 40%;
+  inset: 92px 0 124px 40%;
   z-index: -2;
 }
 .buildFilm video {
