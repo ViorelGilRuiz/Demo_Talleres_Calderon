@@ -11,7 +11,7 @@ test("El pie enlaza al plano, a la fachada y a la misma ruta", async ({
   await page.locator('footer a[href="/contacto#ubicacion"]').click();
   await expect(page.locator("#ubicacion")).toBeInViewport();
   const route = await page.locator(".endRoute").getAttribute("href");
-  expect(route).toContain("destination=41.591");
+  expect(route).toContain("destination_place_id=ChIJ61P89R_eWw0RBP__Tu684ME");
   await expect(page.locator(".arrivalRoute")).toHaveAttribute("href", route!);
   await expect(page.locator(".arrivalPin")).toHaveAttribute("href", route!);
   const plus = page.getByLabel("Acercar plano");

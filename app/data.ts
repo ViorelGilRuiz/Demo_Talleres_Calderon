@@ -6,8 +6,9 @@ export const contact = {
   mail: "info@tallerescalderon.com",
   street: "Polígono Valdemuel, Av. Opel España, nave 5",
   town: "50290 Épila (Zaragoza)",
+  // Ficha del negocio en Google Maps (41.5912992, -1.2697629)
   route:
-    "https://www.google.com/maps/dir/?api=1&destination=41.59161176413265,-1.269798056773046",
+    "https://www.google.com/maps/dir/?api=1&destination=Talleres+Calder%C3%B3n+Construcciones+Met%C3%A1licas+S.L.%2C+%C3%89pila&destination_place_id=ChIJ61P89R_eWw0RBP__Tu684ME",
 };
 export const pages = [
   {

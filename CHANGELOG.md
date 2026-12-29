@@ -27,3 +27,7 @@ Al elegir un paso, el modelo 3D muestra cómo se monta. En equipos sin tarjeta g
 
 ## 5.3 · Protección de datos y clientes
 El formulario informa del tratamiento de datos y exige aceptar la política de privacidad, ampliada por apartados. Si el correo no se abre, se puede copiar el mensaje. «Clientes que confían en nosotros» en portada y en su página, con dos filas de logotipos en movimiento.
+
+## 5.4 · Empresa
+Página de Empresa nueva: historia de la familia, tres fases con fotografías propias, vista general de la nave y vídeos en mosaico. El contenido aprovecha mejor las pantallas muy anchas.
+«Cómo llegar» abre la ruta a la ficha de Talleres Calderón en Google Maps; el plano propio se centra en el mismo punto.

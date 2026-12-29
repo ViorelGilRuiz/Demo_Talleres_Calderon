@@ -58,7 +58,7 @@ const picks = [
     "Tuberías y rejillas en el interior de un depósito",
   ],
 ];
-function Figures() {
+function Figures({ children }: { children?: React.ReactNode }) {
   return (
     <dl className="figures">
       <div>
@@ -70,6 +70,7 @@ function Figures() {
         <dt>puentes grúa</dt>
         <dd>3</dd>
       </div>
+      {children}
     </dl>
   );
 }
@@ -143,28 +144,93 @@ function Home() {
     </>
   );
 }
+const stages = [
+  [
+    "diseno",
+    "Diseñamos",
+    "Partimos de tu croquis y tus medidas para dibujar el plano.",
+    "Diseño de una escalera en el ordenador de la oficina",
+    "38% 50%",
+  ],
+  [
+    "radial",
+    "Fabricamos",
+    "Damos forma a cada pieza en nuestra propia nave.",
+    "Un operario repasa una pieza con la radial entre chispas",
+    "52% 50%",
+  ],
+  [
+    "cercha",
+    "Montamos",
+    "Llevamos la estructura a la obra y la dejamos en pie.",
+    "Montaje de una cercha con grúa y plataforma elevadora",
+    "42% 50%",
+  ],
+];
 function Company() {
   return (
     <>
-      <Image
-        className="wide wrap"
-        src="/fotos/oficina2.webp"
-        alt="Tres personas del equipo revisan un proyecto en la oficina"
-        width={1280}
-        height={720}
-        unoptimized
-        priority
-      />
-      <div className="wrap">
-        <Figures />
-      </div>
-      <section className="floor">
-        <div className="wrap split">
-          <h2>Todo empieza en el banco de trabajo</h2>
+      <section className="family story">
+        <Image
+          src="/fotos/familia.webp"
+          alt="Dos miembros del equipo revisan juntos un plano en la oficina"
+          width={1280}
+          height={720}
+          unoptimized
+          priority
+        />
+        <div>
+          <h2>El oficio se aprende en casa</h2>
           <p>
-            Cortamos, plegamos, soldamos y mecanizamos en la misma nave. Así
-            controlamos las medidas y los plazos de principio a fin.
+            La familia Calderón empezó a trabajar el metal en Épila a principios
+            de los años 80. Hoy los hermanos continúan ese oficio, desde el
+            plano hasta el montaje.
           </p>
+          <Figures>
+            <div>
+              <dt>servicios</dt>
+              <dd>{services.length}</dd>
+            </div>
+          </Figures>
+        </div>
+      </section>
+      <section className="stages wrap">
+        <h2>Del plano al montaje</h2>
+        <ol>
+          {stages.map(([file, title, text, alt, position]) => (
+            <li key={file}>
+              <div>
+                <Image
+                  src={`/fotos/${file}.webp`}
+                  alt={alt}
+                  width={1280}
+                  height={720}
+                  style={{ objectPosition: position }}
+                  unoptimized
+                />
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="floor">
+        <div className="hall">
+          <Image
+            src="/fotos/taller.webp"
+            alt="Vista general de la nave, con bastidores en fabricación y perfiles de acero"
+            width={1280}
+            height={720}
+            unoptimized
+          />
+          <div className="wrap split">
+            <h2>Todo empieza en el banco de trabajo</h2>
+            <p>
+              Cortamos, plegamos, soldamos y mecanizamos en la misma nave. Así
+              controlamos las medidas y los plazos de principio a fin.
+            </p>
+          </div>
         </div>
         <Films />
       </section>
@@ -222,7 +288,7 @@ export default async function Page(props: Props) {
       ],
       empresa: [
         "torno",
-        "50% 25%",
+        "50% 6%",
         "Un operario trabaja en una máquina del taller",
       ],
       contacto: [

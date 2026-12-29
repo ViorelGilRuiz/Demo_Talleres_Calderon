@@ -1,5 +1,5 @@
 // Posición real de cada municipio, en kilómetros desde el taller
-const home = { lat: 41.5916, lon: -1.2698 };
+const home = { lat: 41.5913, lon: -1.2698 };
 const km = (lat: number, lon: number) => ({
   x: (lon - home.lon) * 111.32 * Math.cos((41.6 * Math.PI) / 180),
   y: (home.lat - lat) * 111.32,
