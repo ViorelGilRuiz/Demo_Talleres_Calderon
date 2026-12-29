@@ -65,7 +65,7 @@ export function WorksMap() {
             );
           })}
           <circle r="3.4" className="base" />
-          <text y="-6" textAnchor="middle" className="here">
+          <text x="-6" y="-3" textAnchor="end" className="here">
             Épila
           </text>
         </svg>

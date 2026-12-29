@@ -57,6 +57,21 @@ const picks = [
     "Tuberías y rejillas en el interior de un depósito",
   ],
 ];
+function Figures() {
+  return (
+    <dl className="figures">
+      <div>
+        <dt>años de oficio</dt>
+        <dd>+40</dd>
+      </div>
+
+      <div>
+        <dt>puentes grúa</dt>
+        <dd>3</dd>
+      </div>
+    </dl>
+  );
+}
 function Home() {
   return (
     <>
@@ -86,15 +101,24 @@ function Home() {
             {services.map((s) => (
               <li key={s.id}>
                 <Link href={"/servicios#" + s.id}>
-                  {s.title}
-                  <ArrowUpRight />
+                  <Image
+                    src={`/modelos/${s.id}.webp`}
+                    alt=""
+                    width={1280}
+                    height={853}
+                    unoptimized
+                  />
+                  <span>
+                    {s.title}
+                    <ArrowUpRight />
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <section className="family wrap">
+      <section className="family">
         <Image
           src="/fotos/hermanos.webp"
           alt="Los hermanos Calderón, sonrientes, junto a la plegadora del taller"
@@ -112,6 +136,7 @@ function Home() {
           <Link className="more" href="/empresa">
             Conoce la empresa <ArrowUpRight size={19} />
           </Link>
+          <Figures />
         </div>
       </section>
     </>
@@ -129,17 +154,9 @@ function Company() {
         unoptimized
         priority
       />
-      <dl className="figures wrap">
-        <div>
-          <dt>años de oficio</dt>
-          <dd>+40</dd>
-        </div>
-
-        <div>
-          <dt>puentes grúa</dt>
-          <dd>3</dd>
-        </div>
-      </dl>
+      <div className="wrap">
+        <Figures />
+      </div>
       <section className="floor">
         <div className="wrap split">
           <h2>Todo empieza en el banco de trabajo</h2>
@@ -202,7 +219,7 @@ export default async function Page(props: Props) {
   const p = await find(props);
   if (!p.slug)
     return (
-      <main id="main">
+      <main id="main" data-page="inicio">
         <Home />
       </main>
     );
@@ -213,12 +230,55 @@ export default async function Page(props: Props) {
     empresa: "Una empresa familiar",
     contacto: "Hablemos de tu proyecto",
   };
+  // Encuadre de cada fotografía de cabecera
+  const covers: Record<string, [file: string, position: string, alt: string]> =
+    {
+      trabajos: [
+        "chispas",
+        "50% 60%",
+        "Chispas al repasar una pieza con la radial",
+      ],
+      servicios: [
+        "sierra",
+        "50% 40%",
+        "Dos operarios preparan perfiles en la sierra de cinta",
+      ],
+      clientes: [
+        "perfiles",
+        "50% 60%",
+        "Perfiles de acero y bastidores listos en el taller",
+      ],
+      empresa: [
+        "torno",
+        "50% 25%",
+        "Un operario trabaja en una máquina del taller",
+      ],
+      contacto: [
+        "plano",
+        "50% 45%",
+        "Plano de una escalera en la pantalla de la oficina",
+      ],
+    };
   const isPage = p.slug in heading;
+  const [file, position, alt] = covers[p.slug] ?? [];
   return (
     <main id="main" data-page={p.slug}>
-      <div className="title wrap">
-        <h1>{heading[p.slug] ?? p.title}</h1>
-        {p.slug !== "clientes" && <p>{p.text}</p>}
+      <div className={file ? "title cover" : "title wrap"}>
+        {file && (
+          <Image
+            src={`/fotos/${file}.webp`}
+            alt={alt}
+            width={1280}
+            height={720}
+            style={{ objectPosition: position }}
+            unoptimized
+            priority
+          />
+        )}
+        <div>
+          <h1>{heading[p.slug] ?? p.title}</h1>
+          {p.slug !== "clientes" && <p>{p.text}</p>}
+        </div>
       </div>
       {p.slug === "trabajos" && (
         <>

@@ -56,7 +56,8 @@ await page.evaluate(
     ).texture;
     window.shot = (name, p, turn) => {
       const scene = new T.Scene();
-      scene.background = new T.Color(0xe6eef5);
+      // Las vistas para fotos llevan fondo; las de los modelos, transparente
+      scene.background = turn ? new T.Color(0xe6eef5) : null;
       scene.environment = env;
       scene.environmentIntensity = 0.75;
       const m = build(name),

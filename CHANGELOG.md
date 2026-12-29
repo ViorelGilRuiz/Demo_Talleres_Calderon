@@ -18,3 +18,6 @@ Nuevo vídeo de portada y cinco clips de procesos montados con el vídeo del tal
 
 ## 5.0 · Modelos 3D y contenido esencial
 Nueve modelos 3D interactivos explican el montaje de una nave, una unión atornillada, marquesinas, escaleras, contenedores, depuradoras, corte láser, plegado y mecanizado. Banner y página de clientes con once logotipos. Nueva fotografía de los hermanos, nítida. Cada fotografía aparece una sola vez. Nuevo contacto, nuevo pie y textos más breves. Se retiran fichas de obra, novedades, calidad y medios productivos; sus direcciones redirigen a la página equivalente.
+
+## 5.1 · Más presencia
+Cabeceras interiores con fotografía real a gran tamaño, modelo de portada sobre fondo azul, servicios con su modelo 3D, sección de los hermanos a sangre, galería con un trabajo destacado, mapa y clientes ampliados. Movimiento suave al desplazarse, desactivado con movimiento reducido.

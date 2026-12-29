@@ -290,6 +290,13 @@ export function ServiceViewer() {
               history.replaceState(null, "", "#" + s.id);
             }}
           >
+            <Image
+              src={`/modelos/${s.id}.webp`}
+              alt=""
+              width={96}
+              height={64}
+              unoptimized
+            />
             {s.title}
           </button>
         ))}
