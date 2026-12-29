@@ -41,7 +41,14 @@ export const pages = [
     text: "Cuéntanos qué necesitas. Con un croquis y las medidas ya podemos empezar a valorarlo.",
   },
 ];
-export const legal = [
+export const company = "Talleres Calderón Construcciones Metálicas S.L.";
+type Legal = {
+  slug: string;
+  title: string;
+  text: string;
+  more?: [title: string, text: string][];
+};
+export const legal: Legal[] = [
   {
     slug: "aviso-legal",
     title: "Aviso legal",
@@ -50,7 +57,37 @@ export const legal = [
   {
     slug: "privacidad",
     title: "Política de privacidad",
-    text: "El formulario prepara un mensaje en tu programa de correo. Esta web no guarda ni envía lo que escribes: tú decides si mandas el mensaje a Talleres Calderón. Los enlaces a mapas abren un servicio externo con sus propias condiciones.",
+    text: "Aquí explicamos cómo tratamos tus datos cuando nos pides un presupuesto, según el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).",
+    more: [
+      [
+        "Responsable",
+        `${company} ${contact.street}, ${contact.town}. Teléfono ${contact.phone}. Correo ${contact.mail}.`,
+      ],
+      [
+        "Qué datos y para qué",
+        "Tu nombre, teléfono, correo y lo que nos cuentes del proyecto. Los usamos solo para responder a tu consulta y preparar el presupuesto.",
+      ],
+      [
+        "Cómo funciona el formulario",
+        "Prepara un mensaje en tu programa de correo. La web no guarda ni envía lo que escribes: los datos nos llegan cuando tú mandas ese correo.",
+      ],
+      [
+        "Legitimación",
+        "Tu consentimiento al aceptar esta política y enviar el mensaje, y la preparación del presupuesto que nos solicitas. Puedes retirar el consentimiento cuando quieras.",
+      ],
+      [
+        "Conservación y destinatarios",
+        "Conservamos los datos el tiempo necesario para atender tu solicitud y cumplir las obligaciones legales. No los cedemos a terceros, salvo obligación legal.",
+      ],
+      [
+        "Tus derechos",
+        `Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación o la portabilidad de tus datos escribiendo a ${contact.mail}. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).`,
+      ],
+      [
+        "Servicios externos",
+        "El proveedor de alojamiento trata datos técnicos, como la dirección IP, para mostrar la web. Los enlaces a mapas abren un servicio externo con sus propias condiciones.",
+      ],
+    ],
   },
   {
     slug: "cookies",
@@ -58,7 +95,7 @@ export const legal = [
     text: "Esta web no usa cookies de analítica ni de publicidad.",
   },
 ];
-export const all = [...pages, ...legal];
+export const all: Legal[] = [...pages, ...legal];
 
 // Orden e información según las notas del cliente
 export const services: { id: ModelName; title: string; text: string }[] = [

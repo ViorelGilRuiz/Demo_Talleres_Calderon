@@ -24,3 +24,6 @@ Cabeceras interiores con fotografía real a gran tamaño, modelo de portada sobr
 
 ## 5.2 · Pulido de la demo
 Al elegir un paso, el modelo 3D muestra cómo se monta. En equipos sin tarjeta gráfica aparece completo y quieto. Miniaturas más ligeras, icono propio, imagen para compartir el enlace, página de error nueva y póster propio en el vídeo de soldadura.
+
+## 5.3 · Protección de datos y clientes
+El formulario informa del tratamiento de datos y exige aceptar la política de privacidad, ampliada por apartados. Si el correo no se abre, se puede copiar el mensaje. «Clientes que confían en nosotros» en portada y en su página, con dos filas de logotipos en movimiento.

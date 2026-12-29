@@ -17,7 +17,7 @@ import { usePlayback } from "./playback";
 import { Film } from "./film";
 import { Model } from "./modelo";
 import { models, type ModelName } from "./pasos";
-import { clients, contact, pages, services, works } from "./data";
+import { clients, company, contact, pages, services, works } from "./data";
 
 export function Header() {
   const path = usePathname();
@@ -211,37 +211,60 @@ function Logo({ client: [name, file, width, height] }: { client: Client }) {
 export function LogoBanner() {
   const [stopped, stop] = useState(false);
   return (
-    <section className="banner" aria-label="Clientes">
-      <div className="belt" data-stopped={stopped}>
-        {[0, 1].map((half) => (
-          <ul key={half} aria-hidden={half > 0 || undefined}>
-            {clients.map((c) => (
-              <li key={c[0]}>
-                <Logo client={c} />
-              </li>
-            ))}
-          </ul>
-        ))}
+    <section className="trust">
+      <h2>
+        <Link href="/clientes">Clientes que confían en nosotros</Link>
+      </h2>
+      <div className="banner">
+        <div className="belt" data-stopped={stopped}>
+          {[0, 1].map((half) => (
+            <ul key={half} aria-hidden={half > 0 || undefined}>
+              {clients.map((c) => (
+                <li key={c[0]}>
+                  <Logo client={c} />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+        <button
+          className="round"
+          aria-label={stopped ? "Mover logotipos" : "Detener logotipos"}
+          onClick={() => stop(!stopped)}
+        >
+          {stopped ? <Play size={15} /> : <Pause size={15} />}
+        </button>
       </div>
+    </section>
+  );
+}
+/** Dos filas de tarjetas que se cruzan. Las copias solo rellenan el bucle. */
+export function LogoWall() {
+  const [stopped, stop] = useState(false);
+  const rows = [clients.slice(0, 6), clients.slice(6)];
+  return (
+    <div className="wall" data-stopped={stopped}>
+      {rows.map((row, r) => (
+        <div className="lane" key={r}>
+          {[0, 1, 2, 3].map((copy) => (
+            <ul key={copy} aria-hidden={copy > 0 || undefined}>
+              {row.map((c, i) => (
+                <li key={c[0]} style={{ animationDelay: `${i * 90}ms` }}>
+                  <Logo client={c} />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
       <button
         className="round"
         aria-label={stopped ? "Mover logotipos" : "Detener logotipos"}
         onClick={() => stop(!stopped)}
       >
-        {stopped ? <Play size={15} /> : <Pause size={15} />}
+        {stopped ? <Play size={17} /> : <Pause size={17} />}
       </button>
-    </section>
-  );
-}
-export function LogoWall() {
-  return (
-    <ul className="wall wrap">
-      {clients.map((c) => (
-        <li key={c[0]}>
-          <Logo client={c} />
-        </li>
-      ))}
-    </ul>
+    </div>
   );
 }
 
@@ -436,6 +459,8 @@ export function Films() {
 
 export function Quote() {
   const [msg, set] = useState("");
+  const [draft, keep] = useState("");
+  const [copied, copy] = useState(false);
   return (
     <form
       className="quote"
@@ -447,6 +472,8 @@ export function Quote() {
           .filter(([, v]) => v)
           .map(([k, v]) => k + ": " + v)
           .join("\n");
+        keep(body);
+        copy(false);
         location.href = `mailto:${contact.mail}?subject=${encodeURIComponent("Presupuesto · " + data.get("Servicio"))}&body=${encodeURIComponent(body)}`;
         set(
           `Hemos preparado el mensaje en tu correo. Adjunta tus planos o fotos y envíalo. Si no se abre, escribe a ${contact.mail} o llama al ${contact.phone}.`,
@@ -494,11 +521,50 @@ export function Quote() {
         Medidas, material y plazo
         <textarea name="Proyecto" required minLength={10} rows={5} />
       </label>
+      <div className="consent wide">
+        <label>
+          <input
+            type="checkbox"
+            name="Privacidad"
+            value="He leído y acepto la política de privacidad"
+            required
+          />
+          <span>
+            He leído y acepto la{" "}
+            <a href="/privacidad" target="_blank">
+              política de privacidad
+            </a>
+          </span>
+        </label>
+        <p>
+          <b>Protección de datos.</b> Responsable: {company} Finalidad:
+          responder a tu consulta y preparar el presupuesto. No cedemos tus
+          datos a terceros, salvo obligación legal. Puedes acceder a ellos,
+          rectificarlos, suprimirlos y ejercer el resto de tus derechos en{" "}
+          {contact.mail}.
+        </p>
+      </div>
       <button className="btn">Preparar correo</button>
       <p role="status">
         {msg ||
           "Se abrirá tu correo con el mensaje escrito para que añadas planos o fotos."}
       </p>
+      {draft && (
+        <button
+          type="button"
+          className="more"
+          onClick={() =>
+            navigator.clipboard.writeText(draft).then(
+              () => copy(true),
+              () => {},
+            )
+          }
+        >
+          {copied
+            ? "Mensaje copiado"
+            : "¿No se abre el correo? Copia el mensaje"}
+        </button>
+      )}
     </form>
   );
 }

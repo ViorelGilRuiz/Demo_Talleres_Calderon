@@ -415,22 +415,6 @@ header nav a:is(:hover, [aria-current]) {
   width: calc(var(--k) * var(--mark, clamp(70px, 6vw, 92px)));
   height: auto;
 }
-.wall {
-  --mark: clamp(74px, 9vw, 134px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: var(--gap);
-}
-.wall .logo {
-  max-width: 74%;
-}
-.wall li {
-  flex: 0 0 25%;
-  display: grid;
-  place-items: center;
-  height: clamp(130px, 15vw, 226px);
-}
 
 /* Modelos 3D */
 .process {
@@ -1227,11 +1211,6 @@ footer a:not(.btn, .big):hover {
   }
 }
 
-@media (max-width: 760px) {
-  .wall li {
-    flex-basis: 50%;
-  }
-}
 main[data-page="contacto"] + footer .ask {
   display: none;
 }
@@ -1573,23 +1552,6 @@ main[data-page="clientes"] + footer .truss {
 main[data-page="clientes"] .cover {
   margin-bottom: clamp(32px, 3.4vw, 56px);
 }
-.wall {
-  --mark: clamp(74px, 9.4vw, 158px);
-  gap: 14px;
-  margin-inline: var(--edge);
-}
-.wall li {
-  flex: 0 0 calc(25% - 10.5px);
-  height: clamp(150px, 16.5vw, 280px);
-  background: white;
-}
-.wall .logo {
-  max-width: 72%;
-  transition: transform 0.4s;
-}
-.wall li:hover .logo {
-  transform: scale(1.07);
-}
 .belt li {
   height: clamp(140px, 12vw, 200px);
 }
@@ -1673,7 +1635,7 @@ main[data-page="empresa"] .figures {
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
     }
-    :is(.index, .wall) li {
+    .index li {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -1765,7 +1727,7 @@ main[data-page="empresa"] .figures {
   .cover::before {
     background: linear-gradient(0deg, var(--ink) 34%, #06264a99 58%, #06264a26);
   }
-  :is(.picks, .index .wrap, .gallery, .wall, .viewer, .films) {
+  :is(.picks, .index .wrap, .gallery, .viewer, .films) {
     margin-inline: var(--edge);
   }
   .picks > div:last-child {
@@ -1791,12 +1753,6 @@ main[data-page="empresa"] .figures {
   }
   .index a svg {
     display: none;
-  }
-  .wall {
-    gap: 8px;
-  }
-  .wall li {
-    flex-basis: calc(50% - 4px);
   }
   .places .wrap {
     grid-template-columns: minmax(0, 1fr);
@@ -1889,5 +1845,187 @@ main[data-page="clientes"] {
 @media (prefers-reduced-motion: reduce) {
   .banner::after {
     display: none;
+  }
+}
+
+/* Clientes */
+.trust {
+  border-bottom: 1px solid var(--rule);
+  padding-top: clamp(30px, 3vw, 48px);
+}
+.trust h2 {
+  margin-inline: var(--edge);
+  font-size: clamp(30px, 2.9vw, 46px);
+}
+.trust h2 a:hover {
+  color: var(--blue);
+}
+.trust .banner {
+  border: 0;
+}
+main[data-page="clientes"] .cover h1 {
+  max-width: 6.6em;
+}
+.wall {
+  --mark: clamp(80px, 9vw, 150px);
+  position: relative;
+  display: grid;
+  gap: 14px;
+  overflow: hidden;
+  padding-block: 12px clamp(80px, 7vw, 110px);
+  margin-bottom: clamp(20px, 3vw, 50px);
+}
+.lane {
+  display: flex;
+  width: max-content;
+  animation: lane 48s linear infinite;
+}
+.lane + .lane {
+  animation-direction: reverse;
+  animation-duration: 42s;
+}
+@keyframes lane {
+  to {
+    transform: translateX(-25%);
+  }
+}
+.wall:has(li:hover) .lane,
+.wall[data-stopped="true"] .lane {
+  animation-play-state: paused;
+}
+.lane ul {
+  display: flex;
+  flex: none;
+}
+.lane li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(210px, 23vw, 400px);
+  height: clamp(140px, 14.5vw, 250px);
+  margin-right: 14px;
+  background: white;
+  overflow: hidden;
+  animation: land 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: box-shadow 0.35s;
+}
+@keyframes land {
+  from {
+    translate: 0 70px;
+    scale: 0.9;
+  }
+}
+.lane li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lane li:hover {
+  box-shadow: 0 18px 40px #06264a2e;
+  z-index: 1;
+}
+.lane li:hover::after {
+  transform: none;
+}
+.lane .logo {
+  max-width: 74%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lane li:hover .logo {
+  transform: scale(1.12);
+}
+.wall > .round {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  background: white;
+  color: var(--ink);
+}
+.wall > .round:hover {
+  background: var(--ink);
+  color: white;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall {
+    padding-bottom: 0;
+  }
+  .lane,
+  .lane ul {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .lane li {
+    margin: 0;
+  }
+  .lane ul + ul,
+  .wall > .round {
+    display: none;
+  }
+}
+
+/* Protección de datos */
+.contact .quote .consent {
+  display: grid;
+  gap: 12px;
+}
+.consent label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.contact .quote .consent input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--blue);
+}
+.consent a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.quote .consent p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.quote .more {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.contact .quote :is(input, select, textarea):user-invalid {
+  border-color: #b3261e;
+  box-shadow: 0 2px 0 #b3261e;
+}
+.policy {
+  max-width: 900px;
+}
+.policy div {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 6px 34px;
+  padding-block: 22px;
+  border-top: 1px solid var(--rule);
+}
+.policy dt {
+  font: 700 25px/1.15 var(--display);
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .policy div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

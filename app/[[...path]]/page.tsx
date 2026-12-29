@@ -198,7 +198,7 @@ export default async function Page(props: Props) {
   const heading: Record<string, string> = {
     trabajos: "Trabajos realizados",
     servicios: "Qué hacemos y cómo",
-    clientes: "Nuestros clientes",
+    clientes: "Clientes que confían en nosotros",
     empresa: "Una empresa familiar",
     contacto: "Hablemos de tu proyecto",
   };
@@ -262,6 +262,16 @@ export default async function Page(props: Props) {
       {p.slug === "clientes" && <LogoWall />}
       {p.slug === "empresa" && <Company />}
       {p.slug === "contacto" && <Contact />}
+      {p.more && (
+        <dl className="policy wrap">
+          {p.more.map(([title, text]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {!isPage && <div className="legalEnd" />}
     </main>
   );

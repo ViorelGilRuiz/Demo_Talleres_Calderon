@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { contact, clients, pages, services, works } from "../app/data";
+import { all, contact, clients, pages, services, works } from "../app/data";
 import { models } from "../app/pasos";
 test.describe.configure({ mode: "parallel" });
 test.setTimeout(90000);
@@ -29,7 +29,7 @@ for (const [width, height] of sizes)
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     const seen = new Map<string, string>();
-    for (const { slug } of pages) {
+    for (const { slug } of all) {
       await page.goto("/" + slug);
       await expect(page.locator("h1")).toHaveCount(1);
       await page.evaluate(async () => {
@@ -114,7 +114,17 @@ test("Clientes muestra solo los logotipos y el banner se detiene", async ({
   page,
 }) => {
   await page.goto("/clientes");
-  await expect(page.locator(".wall img")).toHaveCount(clients.length);
+  await expect(page.locator("h1")).toHaveText(
+    "Clientes que confían en nosotros",
+  );
+  await expect(page.locator(".wall ul:not([aria-hidden]) img")).toHaveCount(
+    clients.length,
+  );
+  await page.getByRole("button", { name: "Detener logotipos" }).click();
+  await expect(page.locator(".lane").first()).toHaveCSS(
+    "animation-play-state",
+    "paused",
+  );
   await expect(page.locator("main p")).toHaveCount(0);
   await page.goto("/");
   const belt = page.locator(".belt");
@@ -169,7 +179,15 @@ test("Contacto prepara el correo y las direcciones antiguas funcionan", async ({
   await page
     .getByLabel("Medidas, material y plazo")
     .fill("Veinte placas de 200 mm en acero");
-  await page.getByRole("button", { name: "Preparar correo" }).click();
+  const send = page.getByRole("button", { name: "Preparar correo" });
+  const consent = page.getByRole("checkbox", {
+    name: /política de privacidad/,
+  });
+  await expect(consent).not.toBeChecked();
+  await send.click();
+  expect(sent.filter((u) => u.startsWith("mailto:"))).toEqual([]);
+  await consent.check();
+  await send.click();
   await expect(
     page.getByRole("status").filter({ hasText: "Hemos preparado" }),
   ).toBeVisible();
